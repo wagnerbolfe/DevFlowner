@@ -1,6 +1,8 @@
 /* eslint-disable no-var */
 import mongoose, { Mongoose } from "mongoose";
 
+import logger from "./logger";
+
 const MONGODB_URI = process.env.MONGODB_URI as string;
 
 if (!MONGODB_URI) {
@@ -24,6 +26,7 @@ if (!cached) {
 
 const dbConnect = async (): Promise<Mongoose> => {
   if (cached.conn) {
+    logger.info("MongoDB already connected");
     return cached.conn;
   }
 
@@ -33,11 +36,11 @@ const dbConnect = async (): Promise<Mongoose> => {
         dbName: "devflowner",
       })
       .then((result) => {
-        console.log("MongoDB connected");
+        logger.info("MongoDB connected");
         return result;
       })
       .catch((error) => {
-        console.log("MongoDB connection error");
+        logger.error("MongoDB connection error", error);
         throw error;
       });
   }
