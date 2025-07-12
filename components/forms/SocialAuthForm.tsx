@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { signIn } from "next-auth/react";
-import { toast } from "sonner";
 
 import ROUTES from "@/constants/routes";
+import { toast } from "@/hooks/use-toast";
 
 import { Button } from "../ui/button";
 
@@ -15,17 +15,19 @@ function SocialAuthForm() {
   const handleSignIn = async (provider: "github" | "google") => {
     try {
       await signIn(provider, {
-        callbackUrl: ROUTES.SIGN_IN,
+        redirectTo: ROUTES.HOME,
         redirect: false,
       });
     } catch (error) {
       console.log(error);
 
-      toast.error("Sign-in Failed", {
+      toast({
+        title: "Sign-in Failed",
         description:
           error instanceof Error
             ? error.message
             : "An error occured during sign-in",
+        variant: "destructive",
       });
     }
   };
