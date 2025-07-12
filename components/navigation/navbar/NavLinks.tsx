@@ -2,16 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Fragment } from "react";
+import {usePathname} from "next/navigation";
+import {Fragment} from "react";
 
-import { SheetClose } from "@/components/ui/sheet";
-import { sidebarLinks } from "@/constants";
-import { cn } from "@/lib/utils";
+import {SheetClose} from "@/components/ui/sheet";
+import {sidebarLinks} from "@/constants";
+import {cn} from "@/lib/utils";
 
-const NavLinks = ({ isMobileNav = false }: { isMobileNav?: boolean }) => {
+const NavLinks = ({isMobileNav = false, userId}: { isMobileNav?: boolean; userId?: string; }) => {
   const pathname = usePathname();
-  const userId = 1;
 
   return (
     <>
@@ -41,7 +40,7 @@ const NavLinks = ({ isMobileNav = false }: { isMobileNav?: boolean }) => {
               alt={item.label}
               width={20}
               height={20}
-              className={cn({ "invert-colors": !isActive })}
+              className={cn({"invert-colors": !isActive})}
             />
             <p
               className={cn(
