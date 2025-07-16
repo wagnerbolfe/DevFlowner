@@ -17,7 +17,7 @@ const Navbar = async () => {
     >
       <Link href="/" className="flex items-center gap-1">
         <Image
-          src="images/site-logo.svg"
+          src="/images/site-logo.svg"
           width={23}
           height={23}
           alt="DevFlowner Logo"
