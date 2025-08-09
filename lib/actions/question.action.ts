@@ -1,17 +1,24 @@
 "use server";
 
-import mongoose, {FilterQuery} from "mongoose";
+import mongoose, { FilterQuery } from "mongoose";
 
-import Question, {IQuestionDoc} from "@/database/question.model";
-import TagQuestion, {ITagQuestion} from "@/database/tag-question.model";
-import Tag, {ITagDoc} from "@/database/tag.model";
-import {NotFoundError, UnauthorizedError} from "@/lib/http-errors";
+import Question, { IQuestionDoc } from "@/database/question.model";
+import TagQuestion, { ITagQuestion } from "@/database/tag-question.model";
+import Tag, { ITagDoc } from "@/database/tag.model";
+import { NotFoundError, UnauthorizedError } from "@/lib/http-errors";
 
 import action from "../handlers/action";
 import handleError from "../handlers/error";
-import {AskQuestionSchema, EditQuestionSchema, GetQuestionSchema, PaginatedSearchParamsSchema} from "../validations";
+import {
+  AskQuestionSchema,
+  EditQuestionSchema,
+  GetQuestionSchema,
+  PaginatedSearchParamsSchema,
+} from "../validations";
 
-export async function createQuestion(params: CreateQuestionParams): Promise<ActionResponse<Question>> {
+export async function createQuestion(
+  params: CreateQuestionParams,
+): Promise<ActionResponse<Question>> {
   const validationResult = await action({
     params,
     schema: AskQuestionSchema,
@@ -31,7 +38,7 @@ export async function createQuestion(params: CreateQuestionParams): Promise<Acti
   try {
     const [question] = await Question.create(
       [{ title, content, author: userId }],
-      { session }
+      { session },
     );
 
     if (!question) {
@@ -45,7 +52,7 @@ export async function createQuestion(params: CreateQuestionParams): Promise<Acti
       const existingTag = await Tag.findOneAndUpdate(
         { name: { $regex: new RegExp(`^${tag}$`, "i") } },
         { $setOnInsert: { name: tag }, $inc: { questions: 1 } },
-        { upsert: true, new: true, session }
+        { upsert: true, new: true, session },
       );
 
       tagIds.push(existingTag._id);
@@ -60,7 +67,7 @@ export async function createQuestion(params: CreateQuestionParams): Promise<Acti
     await Question.findByIdAndUpdate(
       question._id,
       { $push: { tags: { $each: tagIds } } },
-      { session }
+      { session },
     );
 
     await session.commitTransaction();
@@ -74,7 +81,9 @@ export async function createQuestion(params: CreateQuestionParams): Promise<Acti
   }
 }
 
-export async function editQuestion(params: EditQuestionParams): Promise<ActionResponse<IQuestionDoc>> {
+export async function editQuestion(
+  params: EditQuestionParams,
+): Promise<ActionResponse<IQuestionDoc>> {
   const validationResult = await action({
     params,
     schema: EditQuestionSchema,
@@ -95,11 +104,13 @@ export async function editQuestion(params: EditQuestionParams): Promise<ActionRe
     const question = await Question.findById(questionId).populate("tags");
 
     if (!question) {
-      throw new NotFoundError("Question")
+      throw new NotFoundError("Question");
     }
 
     if (question.author.toString() !== userId) {
-      throw new UnauthorizedError("You are not authorized to edit this question");
+      throw new UnauthorizedError(
+        "You are not authorized to edit this question",
+      );
     }
 
     if (question.title !== title || question.content !== content) {
@@ -108,8 +119,16 @@ export async function editQuestion(params: EditQuestionParams): Promise<ActionRe
       await question.save({ session });
     }
 
-    const tagsToAdd = tags.filter((tag) => !question.tags.some((t: ITagDoc) => t.name.toLowerCase().includes(tag.toLowerCase())));
-    const tagsToRemove = question.tags.filter((tag: ITagDoc) => !tags.some((t) => t.toLowerCase() === tag.name.toLowerCase()));
+    const tagsToAdd = tags.filter(
+      (tag) =>
+        !question.tags.some((t: ITagDoc) =>
+          t.name.toLowerCase().includes(tag.toLowerCase()),
+        ),
+    );
+    const tagsToRemove = question.tags.filter(
+      (tag: ITagDoc) =>
+        !tags.some((t) => t.toLowerCase() === tag.name.toLowerCase()),
+    );
 
     const newTagDocuments = [];
 
@@ -118,7 +137,7 @@ export async function editQuestion(params: EditQuestionParams): Promise<ActionRe
         const existingTag = await Tag.findOneAndUpdate(
           { name: { $regex: `^${tag}$`, $options: "i" } },
           { $setOnInsert: { name: tag }, $inc: { questions: 1 } },
-          { upsert: true, new: true, session }
+          { upsert: true, new: true, session },
         );
 
         if (existingTag) {
@@ -138,16 +157,19 @@ export async function editQuestion(params: EditQuestionParams): Promise<ActionRe
       await Tag.updateMany(
         { _id: { $in: tagIdsToRemove } },
         { $inc: { questions: -1 } },
-        { session }
+        { session },
       );
 
       await TagQuestion.deleteMany(
         { tag: { $in: tagIdsToRemove }, question: questionId },
-        { session }
+        { session },
       );
 
       question.tags = question.tags.filter(
-        (tag: mongoose.Types.ObjectId) => !tagIdsToRemove.some((id: mongoose.Types.ObjectId) => id.equals(tag._id))
+        (tag: mongoose.Types.ObjectId) =>
+          !tagIdsToRemove.some((id: mongoose.Types.ObjectId) =>
+            id.equals(tag._id),
+          ),
       );
     }
 
@@ -167,7 +189,9 @@ export async function editQuestion(params: EditQuestionParams): Promise<ActionRe
   }
 }
 
-export async function getQuestion(params: GetQuestionParams): Promise<ActionResponse<Question>> {
+export async function getQuestion(
+  params: GetQuestionParams,
+): Promise<ActionResponse<Question>> {
   const validationResult = await action({
     params,
     schema: GetQuestionSchema,
@@ -181,7 +205,9 @@ export async function getQuestion(params: GetQuestionParams): Promise<ActionResp
   const { questionId } = validationResult.params!;
 
   try {
-    const question = await Question.findById(questionId).populate("tags");
+    const question = await Question.findById(questionId)
+      .populate("tags")
+      .populate("author", "_id name image");
 
     if (!question) {
       throw new Error("Question not found");
@@ -193,7 +219,9 @@ export async function getQuestion(params: GetQuestionParams): Promise<ActionResp
   }
 }
 
-export async function getQuestions(params: PaginatedSearchParams): Promise<ActionResponse<{ questions: Question[]; isNext: boolean }>> {
+export async function getQuestions(
+  params: PaginatedSearchParams,
+): Promise<ActionResponse<{ questions: Question[]; isNext: boolean }>> {
   const validationResult = await action({
     params,
     schema: PaginatedSearchParamsSchema,
