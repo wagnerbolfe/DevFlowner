@@ -26,7 +26,7 @@
   --baseSolid: var(--mauve-9);
   --baseSolidHover: var(--mauve-10);
   --baseText: var(--mauve-11);
-  --baseTextContrast: #F3f3f3 !important;
+  --baseTextContrast: #F3f3f3;
 
   --admonitionTipBg: var(--cyan4);
   --admonitionTipBorder: var(--cyan8);

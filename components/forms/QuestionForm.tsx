@@ -2,16 +2,16 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { MDXEditorMethods } from "@mdxeditor/editor";
-import {ReloadIcon} from "@radix-ui/react-icons";
+import { ReloadIcon } from "@radix-ui/react-icons";
 import dynamic from "next/dynamic";
-import {useRouter} from "next/navigation";
-import React, {useRef, useTransition} from "react";
+import { useRouter } from "next/navigation";
+import React, { useRef, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
 import ROUTES from "@/constants/routes";
-import {toast} from "@/hooks/use-toast";
-import {createQuestion, editQuestion} from "@/lib/actions/question.action";
+import { toast } from "@/hooks/use-toast";
+import { createQuestion, editQuestion } from "@/lib/actions/question.action";
 import { AskQuestionSchema } from "@/lib/validations";
 
 import TagCard from "../cards/TagCard";
@@ -52,7 +52,7 @@ const QuestionForm = ({ question, isEdit = false }: Params) => {
 
   const handleInputKeyDown = (
     e: React.KeyboardEvent<HTMLInputElement>,
-    field: { value: string[] }
+    field: { value: string[] },
   ) => {
     if (e.key === "Enter") {
       e.preventDefault();
@@ -76,7 +76,9 @@ const QuestionForm = ({ question, isEdit = false }: Params) => {
     }
   };
 
-  const handleCreateQuestion = async (data: z.infer<typeof AskQuestionSchema>) => {
+  const handleCreateQuestion = async (
+    data: z.infer<typeof AskQuestionSchema>,
+  ) => {
     startTransition(async () => {
       if (isEdit && question) {
         const result = await editQuestion({
@@ -90,7 +92,8 @@ const QuestionForm = ({ question, isEdit = false }: Params) => {
             description: "Question updated successfully",
           });
 
-          if (result.data) router.push(ROUTES.QUESTION(result.data._id));
+          if (result.data)
+            router.push(ROUTES.QUESTION(result.data._id as string));
         } else {
           toast({
             title: `Error ${result.status}`,
@@ -173,7 +176,7 @@ const QuestionForm = ({ question, isEdit = false }: Params) => {
               </FormLabel>
               <FormControl>
                 <Editor
-                  editorRef={editorRef}
+                  ref={editorRef}
                   value={field.value}
                   fieldChange={field.onChange}
                 />

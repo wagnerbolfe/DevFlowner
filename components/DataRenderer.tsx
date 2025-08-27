@@ -1,11 +1,10 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
-import {Button} from "./ui/button";
+import { DEFAULT_EMPTY, DEFAULT_ERROR } from "@/constants/states";
 
-import {DEFAULT_EMPTY, DEFAULT_ERROR} from "@/constants/states";
+import { Button } from "./ui/button";
 
 interface Props<T> {
   success: boolean;
@@ -39,7 +38,12 @@ interface StateSkeletonProps {
   };
 }
 
-const StateSkeleton = ({image, title, message, button}: StateSkeletonProps) => (
+const StateSkeleton = ({
+  image,
+  title,
+  message,
+  button,
+}: StateSkeletonProps) => (
   <div className="mt-16 flex w-full flex-col items-center justify-center sm:mt-36">
     <>
       <Image
@@ -64,8 +68,7 @@ const StateSkeleton = ({image, title, message, button}: StateSkeletonProps) => (
     </p>
     {button && (
       <Link href={button.href}>
-        <Button
-          className="paragraph-medium mt-5 min-h-[46px] rounded-lg bg-primary-500 px-4 py-3 text-light-900 hover:bg-primary-500">
+        <Button className="paragraph-medium mt-5 min-h-[46px] rounded-lg bg-primary-500 px-4 py-3 text-light-900 hover:bg-primary-500">
           {button.text}
         </Button>
       </Link>
@@ -73,7 +76,13 @@ const StateSkeleton = ({image, title, message, button}: StateSkeletonProps) => (
   </div>
 );
 
-const DataRenderer = <T, >({success, error, data, empty = DEFAULT_EMPTY, render}: Props<T>) => {
+const DataRenderer = <T,>({
+  success,
+  error,
+  data,
+  empty = DEFAULT_EMPTY,
+  render,
+}: Props<T>) => {
   if (!success) {
     return (
       <StateSkeleton
