@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="JetClientState">
+    <option name="draftsState">
+      <draftsState>
+        <option name="requests">
+          <list>
+            <requestState>
+              <option name="body">
+                <bodyState>
+                  <option name="raw" value="{&#10;  &quot;question&quot;: &quot;What is the difference between Redis and Apache Kafka?&quot;,&#10;  &quot;content&quot;: &quot;Redis is an in-memory data structure store used as a database, cache, and message broker. Redis is an in-memory data structure store used as a database, cache, and message broker. &quot;&#10;}" />
+                  <option name="type" value="JSON" />
+                </bodyState>
+              </option>
+              <option name="id" value="66aca624-da8f-4a00-8442-e3eb28b1baac" />
+              <option name="method" value="POST" />
+              <option name="name" value="Draft" />
+              <option name="url" value="http://localhost:3000/api/ai/answers" />
+            </requestState>
+          </list>
+        </option>
+      </draftsState>
+    </option>
+    <option name="id" value="3c95d7f0-0023-4721-bbd2-23f2b9ad56c0" />
+    <option name="version" value="6" />
+  </component>
+</project>

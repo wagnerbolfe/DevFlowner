@@ -1,0 +1,566 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="History">
+    <option name="requestHistoryStates">
+      <list>
+        <requestHistoryState>
+          <option name="dateTime" value="1756167285797" />
+          <option name="id" value="0316057e-f541-4b4e-9ac9-1f295d28d03a" />
+          <option name="request">
+            <requestState>
+              <option name="body">
+                <bodyState>
+                  <option name="raw" value="{&#10;  &quot;question&quot;: &quot;&quot;,&#10;  &quot;content&quot;: &quot;&quot;&#10;}" />
+                  <option name="type" value="JSON" />
+                </bodyState>
+              </option>
+              <option name="id" value="66aca624-da8f-4a00-8442-e3eb28b1baac" />
+              <option name="method" value="GET" />
+              <option name="name" value="Draft" />
+              <option name="url" value="http://localhost:3000/api/ai/answers" />
+            </requestState>
+          </option>
+          <option name="response">
+            <responseState>
+              <option name="code" value="405" />
+              <option name="connectionEstablishingTime" value="126" />
+              <option name="contentType" value="application/octet-stream" />
+              <option name="headers">
+                <list>
+                  <headerState>
+                    <option name="key" value="set-cookie" />
+                    <option name="value" value="authjs.csrf-token=d50c889ff5551e48a17f005e183407242fb8456494e99dfcdfa2f57289341f5c%7C837f76f77eda46971b0ee829afb1e1e34d57e8e78355c051e261914ffdec77a3; Path=/; HttpOnly; SameSite=Lax" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="set-cookie" />
+                    <option name="value" value="authjs.callback-url=http%3A%2F%2Flocalhost%3A3000; Path=/; HttpOnly; SameSite=Lax" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="vary" />
+                    <option name="value" value="rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Date" />
+                    <option name="value" value="Tue, 26 Aug 2025 00:14:45 GMT" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Connection" />
+                    <option name="value" value="keep-alive" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Keep-Alive" />
+                    <option name="value" value="timeout=5" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Transfer-Encoding" />
+                    <option name="value" value="chunked" />
+                  </headerState>
+                </list>
+              </option>
+              <option name="id" value="0316057e-f541-4b4e-9ac9-1f295d28d03a" />
+              <option name="message" value="Method Not Allowed" />
+              <option name="time" value="2736" />
+            </responseState>
+          </option>
+          <option name="workspaceId" value="drafts" />
+        </requestHistoryState>
+        <requestHistoryState>
+          <option name="dateTime" value="1756167294406" />
+          <option name="id" value="754f2e94-4bb1-4d1e-901e-080b9c7a1182" />
+          <option name="request">
+            <requestState>
+              <option name="body">
+                <bodyState>
+                  <option name="raw" value="{&#10;  &quot;question&quot;: &quot;&quot;,&#10;  &quot;content&quot;: &quot;&quot;&#10;}" />
+                  <option name="type" value="JSON" />
+                </bodyState>
+              </option>
+              <option name="id" value="66aca624-da8f-4a00-8442-e3eb28b1baac" />
+              <option name="method" value="POST" />
+              <option name="name" value="Draft" />
+              <option name="url" value="http://localhost:3000/api/ai/answers" />
+            </requestState>
+          </option>
+          <option name="response">
+            <responseState>
+              <option name="bodyBytesBase64" value="eyJzdWNjZXNzIjpmYWxzZSwiZXJyb3IiOnsibWVzc2FnZSI6IlF1ZXN0aW9uIGlzIHJlcXVpcmVkLiwgQW5zd2VyIGhhcyB0byBoYXZlIG1vcmUgdGhhbiAxMDAgY2hhcmFjdGVycy4iLCJkZXRhaWxzIjp7InF1ZXN0aW9uIjpbIlF1ZXN0aW9uIGlzIHJlcXVpcmVkLiJdLCJjb250ZW50IjpbIkFuc3dlciBoYXMgdG8gaGF2ZSBtb3JlIHRoYW4gMTAwIGNoYXJhY3RlcnMuIl19fX0=" />
+              <option name="bodyString" value="{&#10;  &quot;success&quot;: false,&#10;  &quot;error&quot;: {&#10;    &quot;message&quot;: &quot;Question is required., Answer has to have more than 100 characters.&quot;,&#10;    &quot;details&quot;: {&#10;      &quot;question&quot;: [&#10;        &quot;Question is required.&quot;&#10;      ],&#10;      &quot;content&quot;: [&#10;        &quot;Answer has to have more than 100 characters.&quot;&#10;      ]&#10;    }&#10;  }&#10;}" />
+              <option name="code" value="400" />
+              <option name="connectionEstablishingTime" value="2" />
+              <option name="contentType" value="application/json" />
+              <option name="headers">
+                <list>
+                  <headerState>
+                    <option name="key" value="vary" />
+                    <option name="value" value="rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="content-type" />
+                    <option name="value" value="application/json" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Date" />
+                    <option name="value" value="Tue, 26 Aug 2025 00:14:54 GMT" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Connection" />
+                    <option name="value" value="keep-alive" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Keep-Alive" />
+                    <option name="value" value="timeout=5" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Transfer-Encoding" />
+                    <option name="value" value="chunked" />
+                  </headerState>
+                </list>
+              </option>
+              <option name="id" value="754f2e94-4bb1-4d1e-901e-080b9c7a1182" />
+              <option name="message" value="Bad Request" />
+              <option name="prettyResponseType" value="JSON" />
+              <option name="rawBodyString" value="{&quot;success&quot;:false,&quot;error&quot;:{&quot;message&quot;:&quot;Question is required., Answer has to have more than 100 characters.&quot;,&quot;details&quot;:{&quot;question&quot;:[&quot;Question is required.&quot;],&quot;content&quot;:[&quot;Answer has to have more than 100 characters.&quot;]}}}" />
+              <option name="size" value="215" />
+              <option name="time" value="297" />
+            </responseState>
+          </option>
+          <option name="workspaceId" value="drafts" />
+        </requestHistoryState>
+        <requestHistoryState>
+          <option name="dateTime" value="1756167412188" />
+          <option name="id" value="948af717-adc7-48a0-98b3-8f3c18aee869" />
+          <option name="request">
+            <requestState>
+              <option name="body">
+                <bodyState>
+                  <option name="raw" value="{&#10;  &quot;question&quot;: &quot;What is the difference between Redis and Apache Kafka?&quot;,&#10;  &quot;content&quot;: &quot;&quot;&#10;}" />
+                  <option name="type" value="JSON" />
+                </bodyState>
+              </option>
+              <option name="id" value="66aca624-da8f-4a00-8442-e3eb28b1baac" />
+              <option name="method" value="POST" />
+              <option name="name" value="Draft" />
+              <option name="url" value="http://localhost:3000/api/ai/answers" />
+            </requestState>
+          </option>
+          <option name="response">
+            <responseState>
+              <option name="bodyBytesBase64" value="eyJzdWNjZXNzIjpmYWxzZSwiZXJyb3IiOnsibWVzc2FnZSI6IkFuc3dlciBoYXMgdG8gaGF2ZSBtb3JlIHRoYW4gMTAwIGNoYXJhY3RlcnMuIiwiZGV0YWlscyI6eyJjb250ZW50IjpbIkFuc3dlciBoYXMgdG8gaGF2ZSBtb3JlIHRoYW4gMTAwIGNoYXJhY3RlcnMuIl19fX0=" />
+              <option name="bodyString" value="{&#10;  &quot;success&quot;: false,&#10;  &quot;error&quot;: {&#10;    &quot;message&quot;: &quot;Answer has to have more than 100 characters.&quot;,&#10;    &quot;details&quot;: {&#10;      &quot;content&quot;: [&#10;        &quot;Answer has to have more than 100 characters.&quot;&#10;      ]&#10;    }&#10;  }&#10;}" />
+              <option name="code" value="400" />
+              <option name="connectionEstablishingTime" value="2" />
+              <option name="contentType" value="application/json" />
+              <option name="headers">
+                <list>
+                  <headerState>
+                    <option name="key" value="vary" />
+                    <option name="value" value="rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="content-type" />
+                    <option name="value" value="application/json" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Date" />
+                    <option name="value" value="Tue, 26 Aug 2025 00:16:52 GMT" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Connection" />
+                    <option name="value" value="keep-alive" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Keep-Alive" />
+                    <option name="value" value="timeout=5" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Transfer-Encoding" />
+                    <option name="value" value="chunked" />
+                  </headerState>
+                </list>
+              </option>
+              <option name="id" value="948af717-adc7-48a0-98b3-8f3c18aee869" />
+              <option name="message" value="Bad Request" />
+              <option name="prettyResponseType" value="JSON" />
+              <option name="rawBodyString" value="{&quot;success&quot;:false,&quot;error&quot;:{&quot;message&quot;:&quot;Answer has to have more than 100 characters.&quot;,&quot;details&quot;:{&quot;content&quot;:[&quot;Answer has to have more than 100 characters.&quot;]}}}" />
+              <option name="size" value="155" />
+              <option name="time" value="281" />
+            </responseState>
+          </option>
+          <option name="workspaceId" value="drafts" />
+        </requestHistoryState>
+        <requestHistoryState>
+          <option name="dateTime" value="1756167424972" />
+          <option name="id" value="a26ede77-5b7f-4de6-bf43-ce3da6cc00e5" />
+          <option name="request">
+            <requestState>
+              <option name="body">
+                <bodyState>
+                  <option name="raw" value="{&#10;  &quot;question&quot;: &quot;What is the difference between Redis and Apache Kafka?&quot;,&#10;  &quot;content&quot;: &quot;&quot;&#10;}" />
+                  <option name="type" value="JSON" />
+                </bodyState>
+              </option>
+              <option name="id" value="66aca624-da8f-4a00-8442-e3eb28b1baac" />
+              <option name="method" value="POST" />
+              <option name="name" value="Draft" />
+              <option name="url" value="http://localhost:3000/api/ai/answers" />
+            </requestState>
+          </option>
+          <option name="response">
+            <responseState>
+              <option name="bodyBytesBase64" value="eyJzdWNjZXNzIjpmYWxzZSwiZXJyb3IiOnsibWVzc2FnZSI6IkFuc3dlciBoYXMgdG8gaGF2ZSBtb3JlIHRoYW4gMTAwIGNoYXJhY3RlcnMuIiwiZGV0YWlscyI6eyJjb250ZW50IjpbIkFuc3dlciBoYXMgdG8gaGF2ZSBtb3JlIHRoYW4gMTAwIGNoYXJhY3RlcnMuIl19fX0=" />
+              <option name="bodyString" value="{&#10;  &quot;success&quot;: false,&#10;  &quot;error&quot;: {&#10;    &quot;message&quot;: &quot;Answer has to have more than 100 characters.&quot;,&#10;    &quot;details&quot;: {&#10;      &quot;content&quot;: [&#10;        &quot;Answer has to have more than 100 characters.&quot;&#10;      ]&#10;    }&#10;  }&#10;}" />
+              <option name="code" value="400" />
+              <option name="connectionEstablishingTime" value="1" />
+              <option name="contentType" value="application/json" />
+              <option name="headers">
+                <list>
+                  <headerState>
+                    <option name="key" value="vary" />
+                    <option name="value" value="rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="content-type" />
+                    <option name="value" value="application/json" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Date" />
+                    <option name="value" value="Tue, 26 Aug 2025 00:17:04 GMT" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Connection" />
+                    <option name="value" value="keep-alive" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Keep-Alive" />
+                    <option name="value" value="timeout=5" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Transfer-Encoding" />
+                    <option name="value" value="chunked" />
+                  </headerState>
+                </list>
+              </option>
+              <option name="id" value="a26ede77-5b7f-4de6-bf43-ce3da6cc00e5" />
+              <option name="message" value="Bad Request" />
+              <option name="prettyResponseType" value="JSON" />
+              <option name="rawBodyString" value="{&quot;success&quot;:false,&quot;error&quot;:{&quot;message&quot;:&quot;Answer has to have more than 100 characters.&quot;,&quot;details&quot;:{&quot;content&quot;:[&quot;Answer has to have more than 100 characters.&quot;]}}}" />
+              <option name="size" value="155" />
+              <option name="time" value="273" />
+            </responseState>
+          </option>
+          <option name="workspaceId" value="drafts" />
+        </requestHistoryState>
+        <requestHistoryState>
+          <option name="dateTime" value="1756167512905" />
+          <option name="id" value="f136e9c2-715c-4cf6-9af5-5875779d4921" />
+          <option name="request">
+            <requestState>
+              <option name="body">
+                <bodyState>
+                  <option name="raw" value="{&#10;  &quot;question&quot;: &quot;What is the difference between Redis and Apache Kafka?&quot;,&#10;  &quot;content&quot;: &quot;Redis is an in-memory data structure store used as a database, cache, and message broker. Redis is an in-memory data structure store used as a database, cache, and message broker. &quot;&#10;}" />
+                  <option name="type" value="JSON" />
+                </bodyState>
+              </option>
+              <option name="id" value="66aca624-da8f-4a00-8442-e3eb28b1baac" />
+              <option name="method" value="POST" />
+              <option name="name" value="Draft" />
+              <option name="url" value="http://localhost:3000/api/ai/answers" />
+            </requestState>
+          </option>
+          <option name="response">
+            <responseState>
+              <option name="bodyBytesBase64" value="eyJzdWNjZXNzIjpmYWxzZSwiZXJyb3IiOnsibWVzc2FnZSI6IlRoZSBtb2RlbCBgZ3B0LTQtdHVyYm9gIGRvZXMgbm90IGV4aXN0IG9yIHlvdSBkbyBub3QgaGF2ZSBhY2Nlc3MgdG8gaXQuIn19" />
+              <option name="bodyString" value="{&#10;  &quot;success&quot;: false,&#10;  &quot;error&quot;: {&#10;    &quot;message&quot;: &quot;The model `gpt-4-turbo` does not exist or you do not have access to it.&quot;&#10;  }&#10;}" />
+              <option name="code" value="500" />
+              <option name="connectionEstablishingTime" value="2" />
+              <option name="contentType" value="application/json" />
+              <option name="headers">
+                <list>
+                  <headerState>
+                    <option name="key" value="vary" />
+                    <option name="value" value="rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="content-type" />
+                    <option name="value" value="application/json" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Date" />
+                    <option name="value" value="Tue, 26 Aug 2025 00:18:32 GMT" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Connection" />
+                    <option name="value" value="keep-alive" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Keep-Alive" />
+                    <option name="value" value="timeout=5" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Transfer-Encoding" />
+                    <option name="value" value="chunked" />
+                  </headerState>
+                </list>
+              </option>
+              <option name="id" value="f136e9c2-715c-4cf6-9af5-5875779d4921" />
+              <option name="message" value="Internal Server Error" />
+              <option name="prettyResponseType" value="JSON" />
+              <option name="rawBodyString" value="{&quot;success&quot;:false,&quot;error&quot;:{&quot;message&quot;:&quot;The model `gpt-4-turbo` does not exist or you do not have access to it.&quot;}}" />
+              <option name="size" value="111" />
+              <option name="time" value="2432" />
+            </responseState>
+          </option>
+          <option name="workspaceId" value="drafts" />
+        </requestHistoryState>
+        <requestHistoryState>
+          <option name="dateTime" value="1756167924578" />
+          <option name="id" value="16076b6e-c24b-497a-a638-77eabb2b87c4" />
+          <option name="request">
+            <requestState>
+              <option name="body">
+                <bodyState>
+                  <option name="raw" value="{&#10;  &quot;question&quot;: &quot;What is the difference between Redis and Apache Kafka?&quot;,&#10;  &quot;content&quot;: &quot;Redis is an in-memory data structure store used as a database, cache, and message broker. Redis is an in-memory data structure store used as a database, cache, and message broker. &quot;&#10;}" />
+                  <option name="type" value="JSON" />
+                </bodyState>
+              </option>
+              <option name="id" value="66aca624-da8f-4a00-8442-e3eb28b1baac" />
+              <option name="method" value="POST" />
+              <option name="name" value="Draft" />
+              <option name="url" value="http://localhost:3000/api/ai/answers" />
+            </requestState>
+          </option>
+          <option name="response">
+            <responseState>
+              <option name="bodyBytesBase64" value="eyJzdWNjZXNzIjpmYWxzZSwiZXJyb3IiOnsibWVzc2FnZSI6IlRoZSBtb2RlbCBgZ3B0LTQtdHVyYm9gIGRvZXMgbm90IGV4aXN0IG9yIHlvdSBkbyBub3QgaGF2ZSBhY2Nlc3MgdG8gaXQuIn19" />
+              <option name="bodyString" value="{&#10;  &quot;success&quot;: false,&#10;  &quot;error&quot;: {&#10;    &quot;message&quot;: &quot;The model `gpt-4-turbo` does not exist or you do not have access to it.&quot;&#10;  }&#10;}" />
+              <option name="code" value="500" />
+              <option name="connectionEstablishingTime" value="1" />
+              <option name="contentType" value="application/json" />
+              <option name="headers">
+                <list>
+                  <headerState>
+                    <option name="key" value="vary" />
+                    <option name="value" value="rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="content-type" />
+                    <option name="value" value="application/json" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Date" />
+                    <option name="value" value="Tue, 26 Aug 2025 00:25:24 GMT" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Connection" />
+                    <option name="value" value="keep-alive" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Keep-Alive" />
+                    <option name="value" value="timeout=5" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Transfer-Encoding" />
+                    <option name="value" value="chunked" />
+                  </headerState>
+                </list>
+              </option>
+              <option name="id" value="16076b6e-c24b-497a-a638-77eabb2b87c4" />
+              <option name="message" value="Internal Server Error" />
+              <option name="prettyResponseType" value="JSON" />
+              <option name="rawBodyString" value="{&quot;success&quot;:false,&quot;error&quot;:{&quot;message&quot;:&quot;The model `gpt-4-turbo` does not exist or you do not have access to it.&quot;}}" />
+              <option name="size" value="111" />
+              <option name="time" value="4950" />
+            </responseState>
+          </option>
+          <option name="workspaceId" value="drafts" />
+        </requestHistoryState>
+        <requestHistoryState>
+          <option name="dateTime" value="1756168313942" />
+          <option name="id" value="5b8df79e-0953-4074-b78a-d825b1dbdb22" />
+          <option name="request">
+            <requestState>
+              <option name="body">
+                <bodyState>
+                  <option name="raw" value="{&#10;  &quot;question&quot;: &quot;What is the difference between Redis and Apache Kafka?&quot;,&#10;  &quot;content&quot;: &quot;Redis is an in-memory data structure store used as a database, cache, and message broker. Redis is an in-memory data structure store used as a database, cache, and message broker. &quot;&#10;}" />
+                  <option name="type" value="JSON" />
+                </bodyState>
+              </option>
+              <option name="id" value="66aca624-da8f-4a00-8442-e3eb28b1baac" />
+              <option name="method" value="POST" />
+              <option name="name" value="Draft" />
+              <option name="url" value="http://localhost:3000/api/ai/answers" />
+            </requestState>
+          </option>
+          <option name="response">
+            <responseState>
+              <option name="bodyBytesBase64" value="eyJzdWNjZXNzIjpmYWxzZSwiZXJyb3IiOnsibWVzc2FnZSI6Ik9wZW5BSSBBUEkga2V5IGlzIG1pc3NpbmcuIFBhc3MgaXQgdXNpbmcgdGhlICdhcGlLZXknIHBhcmFtZXRlciBvciB0aGUgT1BFTkFJX0FQSV9LRVkgZW52aXJvbm1lbnQgdmFyaWFibGUuIn19" />
+              <option name="bodyString" value="{&#10;  &quot;success&quot;: false,&#10;  &quot;error&quot;: {&#10;    &quot;message&quot;: &quot;OpenAI API key is missing. Pass it using the 'apiKey' parameter or the OPENAI_API_KEY environment variable.&quot;&#10;  }&#10;}" />
+              <option name="code" value="500" />
+              <option name="connectionEstablishingTime" value="2" />
+              <option name="contentType" value="application/json" />
+              <option name="headers">
+                <list>
+                  <headerState>
+                    <option name="key" value="vary" />
+                    <option name="value" value="rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="content-type" />
+                    <option name="value" value="application/json" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Date" />
+                    <option name="value" value="Tue, 26 Aug 2025 00:31:53 GMT" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Connection" />
+                    <option name="value" value="keep-alive" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Keep-Alive" />
+                    <option name="value" value="timeout=5" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Transfer-Encoding" />
+                    <option name="value" value="chunked" />
+                  </headerState>
+                </list>
+              </option>
+              <option name="id" value="5b8df79e-0953-4074-b78a-d825b1dbdb22" />
+              <option name="message" value="Internal Server Error" />
+              <option name="prettyResponseType" value="JSON" />
+              <option name="rawBodyString" value="{&quot;success&quot;:false,&quot;error&quot;:{&quot;message&quot;:&quot;OpenAI API key is missing. Pass it using the 'apiKey' parameter or the OPENAI_API_KEY environment variable.&quot;}}" />
+              <option name="size" value="147" />
+              <option name="time" value="2540" />
+            </responseState>
+          </option>
+          <option name="workspaceId" value="drafts" />
+        </requestHistoryState>
+        <requestHistoryState>
+          <option name="dateTime" value="1756168429690" />
+          <option name="id" value="f8ccaac8-f14e-4f62-a352-3101e0feb117" />
+          <option name="request">
+            <requestState>
+              <option name="body">
+                <bodyState>
+                  <option name="raw" value="{&#10;  &quot;question&quot;: &quot;What is the difference between Redis and Apache Kafka?&quot;,&#10;  &quot;content&quot;: &quot;Redis is an in-memory data structure store used as a database, cache, and message broker. Redis is an in-memory data structure store used as a database, cache, and message broker. &quot;&#10;}" />
+                  <option name="type" value="JSON" />
+                </bodyState>
+              </option>
+              <option name="id" value="66aca624-da8f-4a00-8442-e3eb28b1baac" />
+              <option name="method" value="POST" />
+              <option name="name" value="Draft" />
+              <option name="url" value="http://localhost:3000/api/ai/answers" />
+            </requestState>
+          </option>
+          <option name="response">
+            <responseState>
+              <option name="bodyBytesBase64" value="eyJzdWNjZXNzIjpmYWxzZSwiZXJyb3IiOnsibWVzc2FnZSI6Ik9wZW5BSSBBUEkga2V5IGlzIG1pc3NpbmcuIFBhc3MgaXQgdXNpbmcgdGhlICdhcGlLZXknIHBhcmFtZXRlciBvciB0aGUgT1BFTkFJX0FQSV9LRVkgZW52aXJvbm1lbnQgdmFyaWFibGUuIn19" />
+              <option name="bodyString" value="{&#10;  &quot;success&quot;: false,&#10;  &quot;error&quot;: {&#10;    &quot;message&quot;: &quot;OpenAI API key is missing. Pass it using the 'apiKey' parameter or the OPENAI_API_KEY environment variable.&quot;&#10;  }&#10;}" />
+              <option name="code" value="500" />
+              <option name="connectionEstablishingTime" value="1" />
+              <option name="contentType" value="application/json" />
+              <option name="headers">
+                <list>
+                  <headerState>
+                    <option name="key" value="vary" />
+                    <option name="value" value="rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="content-type" />
+                    <option name="value" value="application/json" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Date" />
+                    <option name="value" value="Tue, 26 Aug 2025 00:33:49 GMT" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Connection" />
+                    <option name="value" value="keep-alive" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Keep-Alive" />
+                    <option name="value" value="timeout=5" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Transfer-Encoding" />
+                    <option name="value" value="chunked" />
+                  </headerState>
+                </list>
+              </option>
+              <option name="id" value="f8ccaac8-f14e-4f62-a352-3101e0feb117" />
+              <option name="message" value="Internal Server Error" />
+              <option name="prettyResponseType" value="JSON" />
+              <option name="rawBodyString" value="{&quot;success&quot;:false,&quot;error&quot;:{&quot;message&quot;:&quot;OpenAI API key is missing. Pass it using the 'apiKey' parameter or the OPENAI_API_KEY environment variable.&quot;}}" />
+              <option name="size" value="147" />
+              <option name="time" value="2513" />
+            </responseState>
+          </option>
+          <option name="workspaceId" value="drafts" />
+        </requestHistoryState>
+        <requestHistoryState>
+          <option name="dateTime" value="1756168506961" />
+          <option name="id" value="ba9bbbeb-e221-418f-b9a9-8b0b352fa3e5" />
+          <option name="request">
+            <requestState>
+              <option name="body">
+                <bodyState>
+                  <option name="raw" value="{&#10;  &quot;question&quot;: &quot;What is the difference between Redis and Apache Kafka?&quot;,&#10;  &quot;content&quot;: &quot;Redis is an in-memory data structure store used as a database, cache, and message broker. Redis is an in-memory data structure store used as a database, cache, and message broker. &quot;&#10;}" />
+                  <option name="type" value="JSON" />
+                </bodyState>
+              </option>
+              <option name="id" value="66aca624-da8f-4a00-8442-e3eb28b1baac" />
+              <option name="method" value="POST" />
+              <option name="name" value="Draft" />
+              <option name="url" value="http://localhost:3000/api/ai/answers" />
+            </requestState>
+          </option>
+          <option name="response">
+            <responseState>
+              <option name="bodyBytesBase64" value="eyJzdWNjZXNzIjp0cnVlLCJkYXRhIjoiKipEaWZmZXJlbmNlIGJldHdlZW4gUmVkaXMgYW5kIEFwYWNoZSBLYWZrYSoqXG49PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PVxuXG4jIyMgT3ZlcnZpZXdcblxuUmVkaXMgYW5kIEFwYWNoZSBLYWZrYSBhcmUgdHdvIHBvcHVsYXIgb3Blbi1zb3VyY2UgdG9vbHMgdXNlZCBpbiBkaXN0cmlidXRlZCBzeXN0ZW1zIGZvciBzdG9yaW5nIGFuZCBwcm9jZXNzaW5nIGRhdGEuIFdoaWxlIHRoZXkgc2hhcmUgc29tZSBzaW1pbGFyaXRpZXMsIHRoZXkgc2VydmUgZGlmZmVyZW50IHB1cnBvc2VzIGFuZCBoYXZlIGRpc3RpbmN0IGNoYXJhY3RlcmlzdGljcy5cblxuIyMjIEtleSBEaWZmZXJlbmNlc1xuXG4jIyMjIDEuICoqRGF0YSBTdG9yYWdlIGFuZCBSZXRyaWV2YWwqKlxuXG4qICoqUmVkaXMqKjogUmVkaXMgaXMgYSBOb1NRTCBkYXRhYmFzZSB0aGF0IHN0b3JlcyBkYXRhIGluIG1lbW9yeSwgb2ZmZXJpbmcgZmFzdCBzdG9yYWdlIGFuZCByZXRyaWV2YWwgb2YgZGF0YS4gSXQgc3VwcG9ydHMgdmFyaW91cyBkYXRhIHN0cnVjdHVyZXMgc3VjaCBhcyBzdHJpbmdzLCBoYXNoZXMsIGxpc3RzLCBzZXRzLCBhbmQgbWFwcy5cbiogKipBcGFjaGUgS2Fma2EqKjogS2Fma2EgaXMgZGVzaWduZWQgYXMgYSBkaXN0cmlidXRlZCBzdHJlYW1pbmcgcGxhdGZvcm0sIHdoaWNoIG1lYW5zIGl0J3Mgb3B0aW1pemVkIGZvciBoYW5kbGluZyBoaWdoLXRocm91Z2hwdXQgYW5kIGZhdWx0LXRvbGVyYW50IGRhdGEgcHJvY2Vzc2luZy4gS2Fma2Egc3RvcmVzIGRhdGEgaW4gdGhlIGZvcm0gb2YgYW4gYXBwZW5kLW9ubHkgbG9nLlxuXG4jIyMjIDIuICoqTWVzc2FnZSBRdWV1ZWluZyoqXG5cbiogKipSZWRpcyoqOiBSZWRpcyBhY3RzIGFzIGEgbWVzc2FnZSBicm9rZXIgaW4gYWRkaXRpb24gdG8gYmVpbmcgYSBkYXRhYmFzZSBhbmQgY2FjaGUuIEl0IHByb3ZpZGVzIHB1Yi9zdWIgbWVzc2FnaW5nIGNhcGFiaWxpdGllcywgZW5hYmxpbmcgcHVibGlzaGVycyB0byBzZW5kIG1lc3NhZ2VzIHRvIHN1YnNjcmliZXJzLlxuKiAqKkFwYWNoZSBLYWZrYSoqOiBLYWZrYSBpcyBwcmltYXJpbHkgYSBtZXNzYWdlIHF1ZXVlIHN5c3RlbS4gSXQgYWxsb3dzIHByb2R1Y2VycyB0byBzZW5kIGRhdGEgdG8gdG9waWNzLCBhbmQgY29uc3VtZXJzIGNhbiBzdWJzY3JpYmUgdG8gdGhlc2UgdG9waWNzIHRvIHJlY2VpdmUgbWVzc2FnZXMuXG5cbiMjIyMgMy4gKipTY2FsYWJpbGl0eSBhbmQgUGVyZm9ybWFuY2UqKlxuXG4qICoqUmVkaXMqKjogUmVkaXMgaXMgYSBzaW5nbGUtcHJvY2VzcyBhcHBsaWNhdGlvbiB0aGF0IGNhbiBoYW5kbGUgaGlnaCB0aHJvdWdocHV0IGJ1dCBtYXkgYmVjb21lIGEgYm90dGxlbmVjayB3aGVuIGRlYWxpbmcgd2l0aCBsYXJnZSBhbW91bnRzIG9mIGRhdGEuIEl0IGNhbiBiZSBzY2FsZWQgdXNpbmcgY2x1c3RlcmluZywgYnV0IHRoaXMgY29tZXMgd2l0aCBhZGRlZCBjb21wbGV4aXR5LlxuKiAqKkFwYWNoZSBLYWZrYSoqOiBLYWZrYSBpcyBkZXNpZ25lZCBmb3IgaG9yaXpvbnRhbCBzY2FsaW5nLCBhbGxvd2luZyBpdCB0byBoYW5kbGUgbWFzc2l2ZSBhbW91bnRzIG9mIGRhdGEgYW5kIGhpZ2ggdGhyb3VnaHB1dC4gSXRzIGRpc3RyaWJ1dGVkIGFyY2hpdGVjdHVyZSBtYWtlcyBpdCBhbiBpZGVhbCBjaG9pY2UgZm9yIGxhcmdlLXNjYWxlIGRhdGEgcHJvY2Vzc2luZyB3b3JrbG9hZHMuXG5cbiMjIyMgNC4gKipVc2UgQ2FzZXMqKlxuXG4qICoqUmVkaXMqKjogU3VpdGFibGUgZm9yIGNhY2hpbmcsIHNlc3Npb24gbWFuYWdlbWVudCwgbGVhZGVyYm9hcmRzLCBhbmQgc2ltcGxlIG1lc3NhZ2UgcGFzc2luZy5cbiogKipBcGFjaGUgS2Fma2EqKjogV2VsbC1zdWl0ZWQgZm9yIGJ1aWxkaW5nIGRhdGEgcGlwZWxpbmVzLCBwcm9jZXNzaW5nIGhpZ2gtdm9sdW1lIGRhdGEgc3RyZWFtcywgYW5kIGVuYWJsaW5nIGV2ZW50LWRyaXZlbiBhcmNoaXRlY3R1cmVzLlxuXG4jIyMgU3VtbWFyeVxuXG5JbiBzdW1tYXJ5LCBSZWRpcyBhbmQgQXBhY2hlIEthZmthIHNlcnZlIGRpZmZlcmVudCBwdXJwb3NlcyB3aXRoaW4gZGlzdHJpYnV0ZWQgc3lzdGVtcy4gUmVkaXMgaXMgYSB2ZXJzYXRpbGUgdG9vbCB0aGF0IHByb3ZpZGVzIGEgZGF0YWJhc2UsIGNhY2hlLCBhbmQgbWVzc2FnZSBicm9rZXIgZnVuY3Rpb25hbGl0eSwgd2hpbGUgQXBhY2hlIEthZmthIGlzIGEgc3BlY2lhbGl6ZWQgbWVzc2FnZSBxdWV1ZSBzeXN0ZW0gZGVzaWduZWQgZm9yIGhpZ2gtdGhyb3VnaHB1dCwgZmF1bHQtdG9sZXJhbnQgZGF0YSBwcm9jZXNzaW5nLiBVbmRlcnN0YW5kaW5nIHRoZSBkaWZmZXJlbmNlcyBiZXR3ZWVuIHRoZXNlIHRvb2xzIGNhbiBoZWxwIHlvdSBjaG9vc2UgdGhlIGJlc3QgZml0IGZvciB5b3VyIHNwZWNpZmljIHVzZSBjYXNlLlxuXG4qKkNob29zaW5nIGJldHdlZW4gUmVkaXMgYW5kIEFwYWNoZSBLYWZrYSoqXG5cbldoZW4gZGVjaWRpbmcgYmV0d2VlbiBSZWRpcyBhbmQgQXBhY2hlIEthZmthLCBjb25zaWRlciB0aGUgZm9sbG93aW5nIGZhY3RvcnM6XG5cbiogICAqKlVzZSBjYXNlKio6IElmIHlvdSBuZWVkIGEgc2ltcGxlIG1lc3NhZ2UgcGFzc2luZyBtZWNoYW5pc20gb3IgYSBjYWNoZSwgUmVkaXMgbWlnaHQgYmUgYSBiZXR0ZXIgZml0LiBGb3IgaGlnaC12b2x1bWUgZGF0YSBwcm9jZXNzaW5nIGFuZCBzdHJlYW1pbmcgYXBwbGljYXRpb25zLCBLYWZrYSBpcyB0aGUgcHJlZmVycmVkIGNob2ljZS5cbiogICAqKlNjYWxhYmlsaXR5IHJlcXVpcmVtZW50cyoqOiBJZiB5b3UgYW50aWNpcGF0ZSBoaWdoIGdyb3d0aCBpbiBkYXRhIHZvbHVtZSBvciBwcm9jZXNzaW5nIHJlcXVpcmVtZW50cywgS2Fma2EgaXMgZGVzaWduZWQgdG8gc2NhbGUgaG9yaXpvbnRhbGx5IGFuZCBoYW5kbGUgbGFyZ2VyIHdvcmtsb2Fkcy5cbiogICAqKk1lc3NhZ2Ugb3JkZXJpbmcgYW5kIHJlbGlhYmlsaXR5Kio6IElmIHlvdSBuZWVkIHRvIGVuc3VyZSBtZXNzYWdlIG9yZGVyaW5nIGFuZCByZWxpYWJpbGl0eSwgS2Fma2EncyBtZXNzYWdlIHF1ZXVlaW5nIGZlYXR1cmVzIHByb3ZpZGUgbW9yZSBndWFyYW50ZWVzIHRoYW4gUmVkaXMuXG5cblVsdGltYXRlbHksIHRoZSBjaG9pY2UgYmV0d2VlbiBSZWRpcyBhbmQgQXBhY2hlIEthZmthIGRlcGVuZHMgb24geW91ciBzcGVjaWZpYyBhcHBsaWNhdGlvbiByZXF1aXJlbWVudHMgYW5kIHRoZSB0cmFkZS1vZmZzIHlvdSdyZSB3aWxsaW5nIHRvIG1ha2UuIn0=" />
+              <option name="bodyString" value="{&#10;  &quot;success&quot;: true,&#10;  &quot;data&quot;: &quot;**Difference between Redis and Apache Kafka**\n=====================================================\n\n### Overview\n\nRedis and Apache Kafka are two popular open-source tools used in distributed systems for storing and processing data. While they share some similarities, they serve different purposes and have distinct characteristics.\n\n### Key Differences\n\n#### 1. **Data Storage and Retrieval**\n\n* **Redis**: Redis is a NoSQL database that stores data in memory, offering fast storage and retrieval of data. It supports various data structures such as strings, hashes, lists, sets, and maps.\n* **Apache Kafka**: Kafka is designed as a distributed streaming platform, which means it's optimized for handling high-throughput and fault-tolerant data processing. Kafka stores data in the form of an append-only log.\n\n#### 2. **Message Queueing**\n\n* **Redis**: Redis acts as a message broker in addition to being a database and cache. It provides pub/sub messaging capabilities, enabling publishers to send messages to subscribers.\n* **Apache Kafka**: Kafka is primarily a message queue system. It allows producers to send data to topics, and consumers can subscribe to these topics to receive messages.\n\n#### 3. **Scalability and Performance**\n\n* **Redis**: Redis is a single-process application that can handle high throughput but may become a bottleneck when dealing with large amounts of data. It can be scaled using clustering, but this comes with added complexity.\n* **Apache Kafka**: Kafka is designed for horizontal scaling, allowing it to handle massive amounts of data and high throughput. Its distributed architecture makes it an ideal choice for large-scale data processing workloads.\n\n#### 4. **Use Cases**\n\n* **Redis**: Suitable for caching, session management, leaderboards, and simple message passing.\n* **Apache Kafka**: Well-suited for building data pipelines, processing high-volume data streams, and enabling event-driven architectures.\n\n### Summary\n\nIn summary, Redis and Apache Kafka serve different purposes within distributed systems. Redis is a versatile tool that provides a database, cache, and message broker functionality, while Apache Kafka is a specialized message queue system designed for high-throughput, fault-tolerant data processing. Understanding the differences between these tools can help you choose the best fit for your specific use case.\n\n**Choosing between Redis and Apache Kafka**\n\nWhen deciding between Redis and Apache Kafka, consider the following factors:\n\n*   **Use case**: If you need a simple message passing mechanism or a cache, Redis might be a better fit. For high-volume data processing and streaming applications, Kafka is the preferred choice.\n*   **Scalability requirements**: If you anticipate high growth in data volume or processing requirements, Kafka is designed to scale horizontally and handle larger workloads.\n*   **Message ordering and reliability**: If you need to ensure message ordering and reliability, Kafka's message queueing features provide more guarantees than Redis.\n\nUltimately, the choice between Redis and Apache Kafka depends on your specific application requirements and the trade-offs you're willing to make.&quot;&#10;}" />
+              <option name="code" value="200" />
+              <option name="connectionEstablishingTime" value="2" />
+              <option name="contentType" value="application/json" />
+              <option name="headers">
+                <list>
+                  <headerState>
+                    <option name="key" value="vary" />
+                    <option name="value" value="rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="content-type" />
+                    <option name="value" value="application/json" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Date" />
+                    <option name="value" value="Tue, 26 Aug 2025 00:35:06 GMT" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Connection" />
+                    <option name="value" value="keep-alive" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Keep-Alive" />
+                    <option name="value" value="timeout=5" />
+                  </headerState>
+                  <headerState>
+                    <option name="key" value="Transfer-Encoding" />
+                    <option name="value" value="chunked" />
+                  </headerState>
+                </list>
+              </option>
+              <option name="id" value="ba9bbbeb-e221-418f-b9a9-8b0b352fa3e5" />
+              <option name="message" value="OK" />
+              <option name="prettyResponseType" value="JSON" />
+              <option name="rawBodyString" value="{&quot;success&quot;:true,&quot;data&quot;:&quot;**Difference between Redis and Apache Kafka**\n=====================================================\n\n### Overview\n\nRedis and Apache Kafka are two popular open-source tools used in distributed systems for storing and processing data. While they share some similarities, they serve different purposes and have distinct characteristics.\n\n### Key Differences\n\n#### 1. **Data Storage and Retrieval**\n\n* **Redis**: Redis is a NoSQL database that stores data in memory, offering fast storage and retrieval of data. It supports various data structures such as strings, hashes, lists, sets, and maps.\n* **Apache Kafka**: Kafka is designed as a distributed streaming platform, which means it's optimized for handling high-throughput and fault-tolerant data processing. Kafka stores data in the form of an append-only log.\n\n#### 2. **Message Queueing**\n\n* **Redis**: Redis acts as a message broker in addition to being a database and cache. It provides pub/sub messaging capabilities, enabling publishers to send messages to subscribers.\n* **Apache Kafka**: Kafka is primarily a message queue system. It allows producers to send data to topics, and consumers can subscribe to these topics to receive messages.\n\n#### 3. **Scalability and Performance**\n\n* **Redis**: Redis is a single-process application that can handle high throughput but may become a bottleneck when dealing with large amounts of data. It can be scaled using clustering, but this comes with added complexity.\n* **Apache Kafka**: Kafka is designed for horizontal scaling, allowing it to handle massive amounts of data and high throughput. Its distributed architecture makes it an ideal choice for large-scale data processing workloads.\n\n#### 4. **Use Cases**\n\n* **Redis**: Suitable for caching, session management, leaderboards, and simple message passing.\n* **Apache Kafka**: Well-suited for building data pipelines, processing high-volume data streams, and enabling event-driven architectures.\n\n### Summary\n\nIn summary, Redis and Apache Kafka serve different purposes within distributed systems. Redis is a versatile tool that provides a database, cache, and message broker functionality, while Apache Kafka is a specialized message queue system designed for high-throughput, fault-tolerant data processing. Understanding the differences between these tools can help you choose the best fit for your specific use case.\n\n**Choosing between Redis and Apache Kafka**\n\nWhen deciding between Redis and Apache Kafka, consider the following factors:\n\n*   **Use case**: If you need a simple message passing mechanism or a cache, Redis might be a better fit. For high-volume data processing and streaming applications, Kafka is the preferred choice.\n*   **Scalability requirements**: If you anticipate high growth in data volume or processing requirements, Kafka is designed to scale horizontally and handle larger workloads.\n*   **Message ordering and reliability**: If you need to ensure message ordering and reliability, Kafka's message queueing features provide more guarantees than Redis.\n\nUltimately, the choice between Redis and Apache Kafka depends on your specific application requirements and the trade-offs you're willing to make.&quot;}" />
+              <option name="size" value="3257" />
+              <option name="time" value="4547" />
+            </responseState>
+          </option>
+          <option name="workspaceId" value="drafts" />
+        </requestHistoryState>
+      </list>
+    </option>
+  </component>
+</project>
