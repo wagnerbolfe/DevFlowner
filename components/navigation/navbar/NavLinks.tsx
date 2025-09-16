@@ -2,14 +2,20 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import {usePathname} from "next/navigation";
-import {Fragment} from "react";
+import { usePathname } from "next/navigation";
+import React from "react";
 
-import {SheetClose} from "@/components/ui/sheet";
-import {sidebarLinks} from "@/constants";
-import {cn} from "@/lib/utils";
+import { SheetClose } from "@/components/ui/sheet";
+import { sidebarLinks } from "@/constants";
+import { cn } from "@/lib/utils";
 
-const NavLinks = ({isMobileNav = false, userId}: { isMobileNav?: boolean; userId?: string; }) => {
+const NavLinks = ({
+  isMobileNav = false,
+  userId,
+}: {
+  isMobileNav?: boolean;
+  userId?: string;
+}) => {
   const pathname = usePathname();
 
   return (
@@ -32,7 +38,7 @@ const NavLinks = ({isMobileNav = false, userId}: { isMobileNav?: boolean; userId
               isActive
                 ? "primary-gradient rounded-lg text-light-900"
                 : "text-dark300_light900",
-              "flex items-center justify-start gap-4 bg-transparent p-4"
+              "flex items-center justify-start gap-4 bg-transparent p-4",
             )}
           >
             <Image
@@ -40,12 +46,12 @@ const NavLinks = ({isMobileNav = false, userId}: { isMobileNav?: boolean; userId
               alt={item.label}
               width={20}
               height={20}
-              className={cn({"invert-colors": !isActive})}
+              className={cn({ "invert-colors": !isActive })}
             />
             <p
               className={cn(
                 isActive ? "base-bold" : "base-medium",
-                !isMobileNav && "max-lg:hidden"
+                !isMobileNav && "max-lg:hidden",
               )}
             >
               {item.label}
@@ -58,7 +64,7 @@ const NavLinks = ({isMobileNav = false, userId}: { isMobileNav?: boolean; userId
             {LinkComponent}
           </SheetClose>
         ) : (
-          <Fragment key={item.route}>{LinkComponent}</Fragment>
+          <React.Fragment key={item.route}>{LinkComponent}</React.Fragment>
         );
       })}
     </>
