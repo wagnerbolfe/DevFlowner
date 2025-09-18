@@ -7,7 +7,7 @@ export const fetchLocation = async () => {
 export const fetchCountries = async () => {
   try {
     const response = await fetch(
-      "https://restcountries.com/v3.1/all?fields=name"
+      "https://restcountries.com/v3.1/all?fields=name",
     );
     return await response.json();
   } catch (error) {
@@ -19,8 +19,8 @@ export const fetchJobs = async (filters: JobFilterParams) => {
   const { query, page } = filters;
 
   const headers = {
-    "X-RapidAPI-Key": process.env.NEXT_PUBLIC_RAPID_API_KEY ?? "",
-    "X-RapidAPI-Host": "jsearch.p.rapidapi.com",
+    "x-rapidapi-key": process.env.NEXT_PUBLIC_RAPID_API_KEY ?? "",
+    "x-rapidapi-host": "jsearch.p.rapidapi.com",
   };
 
   const response = await fetch(
