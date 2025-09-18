@@ -1,4 +1,4 @@
-import qs from 'query-string'
+import qs from "query-string";
 
 interface UrlQueryParams {
   params: string;
@@ -37,6 +37,6 @@ export const removeKeysFromUrlQuery = ({
       url: window.location.pathname,
       query: queryString,
     },
-    { skipNull: true }
+    { skipNull: true },
   );
 };
