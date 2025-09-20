@@ -3,10 +3,10 @@
 import React from "react";
 
 import AuthForm from "@/components/forms/AuthForm";
-import {signUpWithCredentials} from "@/lib/actions/auth.action";
+import { signUpWithCredentials } from "@/lib/actions/auth.action";
 import { SignUpSchema } from "@/lib/validations";
 
-function SignUp() {
+const SignUp = () => {
   return (
     <AuthForm
       formType="SIGN_UP"
@@ -15,6 +15,6 @@ function SignUp() {
       onSubmit={signUpWithCredentials}
     />
   );
-}
+};
 
 export default SignUp;
