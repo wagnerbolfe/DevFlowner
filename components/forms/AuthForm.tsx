@@ -1,8 +1,8 @@
 "use client";
 
-import {zodResolver} from "@hookform/resolvers/zod";
+import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
-import {useRouter} from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
   DefaultValues,
   FieldValues,
@@ -10,9 +10,9 @@ import {
   SubmitHandler,
   useForm,
 } from "react-hook-form";
-import {z, ZodType} from "zod";
+import { z, ZodType } from "zod";
 
-import {Button} from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
@@ -21,9 +21,9 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import {Input} from "@/components/ui/input";
+import { Input } from "@/components/ui/input";
 import ROUTES from "@/constants/routes";
-import {toast} from "@/hooks/use-toast";
+import { toast } from "@/hooks/use-toast";
 
 interface AuthFormProps<T extends FieldValues> {
   schema: ZodType<T>;
@@ -32,7 +32,12 @@ interface AuthFormProps<T extends FieldValues> {
   formType: "SIGN_IN" | "SIGN_UP";
 }
 
-const AuthForm = <T extends FieldValues>({schema, defaultValues, onSubmit, formType}: AuthFormProps<T>) => {
+const AuthForm = <T extends FieldValues>({
+  schema,
+  defaultValues,
+  formType,
+  onSubmit,
+}: AuthFormProps<T>) => {
   const router = useRouter();
 
   const form = useForm<z.infer<typeof schema>>({
@@ -75,7 +80,7 @@ const AuthForm = <T extends FieldValues>({schema, defaultValues, onSubmit, formT
             key={field}
             control={form.control}
             name={field as Path<T>}
-            render={({field}) => (
+            render={({ field }) => (
               <FormItem className="flex w-full flex-col gap-2.5">
                 <FormLabel className="paragraph-medium text-dark400_light700">
                   {field.name === "email"
@@ -90,7 +95,7 @@ const AuthForm = <T extends FieldValues>({schema, defaultValues, onSubmit, formT
                     className="paragraph-regular background-light900_dark300 light-border-2 text-dark300_light700 no-focus min-h-12 rounded-1.5 border"
                   />
                 </FormControl>
-                <FormMessage/>
+                <FormMessage />
               </FormItem>
             )}
           />

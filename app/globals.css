@@ -451,10 +451,6 @@ code {
     max-width: 100% !important;
 
     color: #ffffff !important;
-
-    strong: {
-        color: #fff !important;
-    }
 }
 
 /* NESTED CODE BLOCKS: Only apply grid to visible code blocks */

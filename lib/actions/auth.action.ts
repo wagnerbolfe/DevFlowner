@@ -3,16 +3,18 @@
 import bcrypt from "bcryptjs";
 import mongoose from "mongoose";
 
-import {signIn} from "@/auth";
+import { signIn } from "@/auth";
 import Account from "@/database/account.model";
 import User from "@/database/user.model";
-import {NotFoundError} from "@/lib/http-errors";
 
 import action from "../handlers/action";
 import handleError from "../handlers/error";
-import {SignInSchema, SignUpSchema} from "../validations";
+import { NotFoundError } from "../http-errors";
+import { SignInSchema, SignUpSchema } from "../validations";
 
-export async function signUpWithCredentials(params: AuthCredentials): Promise<ActionResponse> {
+export async function signUpWithCredentials(
+  params: AuthCredentials,
+): Promise<ActionResponse> {
   const validationResult = await action({ params, schema: SignUpSchema });
 
   if (validationResult instanceof Error) {
@@ -53,7 +55,7 @@ export async function signUpWithCredentials(params: AuthCredentials): Promise<Ac
           password: hashedPassword,
         },
       ],
-      { session }
+      { session },
     );
 
     await session.commitTransaction();
@@ -70,7 +72,9 @@ export async function signUpWithCredentials(params: AuthCredentials): Promise<Ac
   }
 }
 
-export async function signInWithCredentials(params: Pick<AuthCredentials, "email" | "password">): Promise<ActionResponse> {
+export async function signInWithCredentials(
+  params: Pick<AuthCredentials, "email" | "password">,
+): Promise<ActionResponse> {
   const validationResult = await action({ params, schema: SignInSchema });
 
   if (validationResult instanceof Error) {
@@ -93,7 +97,7 @@ export async function signInWithCredentials(params: Pick<AuthCredentials, "email
 
     const passwordMatch = await bcrypt.compare(
       password,
-      existingAccount.password
+      existingAccount.password,
     );
 
     if (!passwordMatch) throw new Error("Password does not match");
