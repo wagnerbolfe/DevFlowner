@@ -1,4 +1,4 @@
-import { type ClassValue, clsx } from "clsx";
+import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
 import { BADGE_CRITERIA } from "@/constants";
@@ -196,12 +196,15 @@ export function assignBadges(params: {
 }
 
 export function processJobTitle(title: string | undefined | null): string {
+  // Check if title is undefined or null
   if (title === undefined || title === null) {
     return "No Job Title";
   }
 
+  // Split the title into words
   const words = title.split(" ");
 
+  // Filter out undefined or null and other unwanted words
   const validWords = words.filter((word) => {
     return (
       word !== undefined &&
@@ -211,9 +214,13 @@ export function processJobTitle(title: string | undefined | null): string {
     );
   });
 
+  // If no valid words are left, return the general title
   if (validWords.length === 0) {
     return "No Job Title";
   }
 
-  return validWords.join(" ");
+  // Join the valid words to create the processed title
+  const processedTitle = validWords.join(" ");
+
+  return processedTitle;
 }

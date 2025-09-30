@@ -7,8 +7,6 @@ import { useTransition } from "react";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 
-import { Textarea } from "../ui/textarea";
-
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -24,6 +22,7 @@ import { toast } from "@/hooks/use-toast";
 import { updateUser } from "@/lib/actions/user.action";
 import { ProfileSchema } from "@/lib/validations";
 
+import { Textarea } from "../ui/textarea";
 
 interface Params {
   user: User;
@@ -183,7 +182,7 @@ const ProfileForm = ({ user }: Params) => {
           >
             {isPending ? (
               <>
-                <ReloadIcon className="mr-2 size-4 animate-spin" />
+                <ReloadIcon className="mr-2 h-4 w-4 animate-spin" />
                 Submitting...
               </>
             ) : (

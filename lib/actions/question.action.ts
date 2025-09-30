@@ -3,7 +3,6 @@
 import mongoose, { FilterQuery, Types } from "mongoose";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
-import { cache } from "react";
 
 import { auth } from "@/auth";
 import { Answer, Collection, Interaction, Vote } from "@/database";
@@ -23,9 +22,10 @@ import {
 
 import dbConnect from "../mongoose";
 import { createInteraction } from "./interaction.action";
+import { cache } from "react";
 
 export async function createQuestion(
-  params: CreateQuestionParams,
+  params: CreateQuestionParams
 ): Promise<ActionResponse<Question>> {
   const validationResult = await action({
     params,
@@ -46,7 +46,7 @@ export async function createQuestion(
   try {
     const [question] = await Question.create(
       [{ title, content, author: userId }],
-      { session },
+      { session }
     );
 
     if (!question) throw new Error("Failed to create the question");
@@ -58,7 +58,7 @@ export async function createQuestion(
       const existingTag = await Tag.findOneAndUpdate(
         { name: { $regex: new RegExp(`^${tag}$`, "i") } },
         { $setOnInsert: { name: tag }, $inc: { questions: 1 } },
-        { upsert: true, new: true, session },
+        { upsert: true, new: true, session }
       );
 
       tagIds.push(existingTag._id);
@@ -73,7 +73,7 @@ export async function createQuestion(
     await Question.findByIdAndUpdate(
       question._id,
       { $push: { tags: { $each: tagIds } } },
-      { session },
+      { session }
     );
 
     // log the interaction
@@ -98,7 +98,7 @@ export async function createQuestion(
 }
 
 export async function editQuestion(
-  params: EditQuestionParams,
+  params: EditQuestionParams
 ): Promise<ActionResponse<IQuestionDoc>> {
   const validationResult = await action({
     params,
@@ -134,13 +134,13 @@ export async function editQuestion(
     const tagsToAdd = tags.filter(
       (tag) =>
         !question.tags.some(
-          (t: ITagDoc) => t.name.toLowerCase() === tag.toLowerCase(),
-        ),
+          (t: ITagDoc) => t.name.toLowerCase() === tag.toLowerCase()
+        )
     );
 
     const tagsToRemove = question.tags.filter(
       (tag: ITagDoc) =>
-        !tags.some((t) => t.toLowerCase() === tag.name.toLowerCase()),
+        !tags.some((t) => t.toLowerCase() === tag.name.toLowerCase())
     );
 
     // Add new tags
@@ -150,7 +150,7 @@ export async function editQuestion(
         const newTag = await Tag.findOneAndUpdate(
           { name: { $regex: `^${tag}$`, $options: "i" } },
           { $setOnInsert: { name: tag }, $inc: { questions: 1 } },
-          { upsert: true, new: true, session },
+          { upsert: true, new: true, session }
         );
 
         if (newTag) {
@@ -167,19 +167,19 @@ export async function editQuestion(
       await Tag.updateMany(
         { _id: { $in: tagIdsToRemove } },
         { $inc: { questions: -1 } },
-        { session },
+        { session }
       );
 
       await TagQuestion.deleteMany(
         { tag: { $in: tagIdsToRemove }, question: questionId },
-        { session },
+        { session }
       );
 
       question.tags = question.tags.filter(
         (tag: mongoose.Types.ObjectId) =>
           !tagIdsToRemove.some((id: mongoose.Types.ObjectId) =>
-            id.equals(tag._id),
-          ),
+            id.equals(tag._id)
+          )
       );
     }
 
@@ -202,7 +202,7 @@ export async function editQuestion(
 }
 
 export const getQuestion = cache(async function getQuestion(
-  params: GetQuestionParams,
+  params: GetQuestionParams
 ): Promise<ActionResponse<Question>> {
   const validationResult = await action({
     params,
@@ -250,7 +250,7 @@ export async function getRecommendedQuestions({
   }).select("tags");
 
   const allTags = interactedQuestions.flatMap((q) =>
-    q.tags.map((tag: Types.ObjectId) => tag.toString()),
+    q.tags.map((tag: Types.ObjectId) => tag.toString())
   );
 
   const uniqueTagIds = [...new Set(allTags)];
@@ -377,7 +377,7 @@ export async function getQuestions(params: PaginatedSearchParams): Promise<
 }
 
 export async function incrementViews(
-  params: IncrementViewsParams,
+  params: IncrementViewsParams
 ): Promise<ActionResponse<{ views: number }>> {
   const validationResult = await action({
     params,
@@ -425,7 +425,7 @@ export async function getHotQuestions(): Promise<ActionResponse<Question[]>> {
 }
 
 export async function deleteQuestion(
-  params: DeleteQuestionParams,
+  params: DeleteQuestionParams
 ): Promise<ActionResponse> {
   const validationResult = await action({
     params,
@@ -450,24 +450,28 @@ export async function deleteQuestion(
     if (question.author.toString() !== user?.id)
       throw new Error("You are not authorized to delete this question");
 
+    // Delete related entries inside the transaction
     await Collection.deleteMany({ question: questionId }).session(session);
     await TagQuestion.deleteMany({ question: questionId }).session(session);
 
+    // For all tags of Question, find them and reduce their count
     if (question.tags.length > 0) {
       await Tag.updateMany(
         { _id: { $in: question.tags } },
         { $inc: { questions: -1 } },
-        { session },
+        { session }
       );
     }
 
+    //  Remove all votes of the question
     await Vote.deleteMany({
       actionId: questionId,
       actionType: "question",
     }).session(session);
 
+    // Remove all answers and their votes of the question
     const answers = await Answer.find({ question: questionId }).session(
-      session,
+      session
     );
 
     if (answers.length > 0) {

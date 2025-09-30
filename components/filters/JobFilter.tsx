@@ -3,8 +3,6 @@
 import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
-import LocalSearch from "../search/LocalSearch";
-
 import {
   Select,
   SelectContent,
@@ -14,6 +12,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { formUrlQuery } from "@/lib/url";
+
+import LocalSearch from "../search/LocalSearch";
 
 interface JobsFilterProps {
   countriesList: Country[];

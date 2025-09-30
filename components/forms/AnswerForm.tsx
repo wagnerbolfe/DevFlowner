@@ -61,6 +61,7 @@ const AnswerForm = ({ questionId, questionTitle, questionContent }: Props) => {
           title: "Success",
           description: "Your answer has been posted successfully",
         });
+
         if (editorRef.current) {
           editorRef.current.setMarkdown("");
         }
@@ -90,7 +91,7 @@ const AnswerForm = ({ questionId, questionTitle, questionContent }: Props) => {
       const { success, data, error } = await api.ai.getAnswer(
         questionTitle,
         questionContent,
-        userAnswer,
+        userAnswer
       );
 
       if (!success) {
@@ -107,7 +108,7 @@ const AnswerForm = ({ questionId, questionTitle, questionContent }: Props) => {
         editorRef.current.setMarkdown(formattedAnswer);
 
         form.setValue("content", formattedAnswer);
-        await form.trigger("content");
+        form.trigger("content");
       }
 
       toast({
@@ -168,10 +169,10 @@ const AnswerForm = ({ questionId, questionTitle, questionContent }: Props) => {
             name="content"
             render={({ field }) => (
               <FormItem className="flex w-full flex-col gap-3">
-                <FormControl className="mt-3.5 rounded-2 border">
+                <FormControl className="mt-3.5">
                   <Editor
                     value={field.value}
-                    ref={editorRef}
+                    editorRef={editorRef}
                     fieldChange={field.onChange}
                   />
                 </FormControl>

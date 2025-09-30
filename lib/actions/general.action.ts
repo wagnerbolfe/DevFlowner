@@ -49,7 +49,7 @@ export async function globalSearch(params: GlobalSearchParams) {
                 : item[searchField],
             type,
             id: type === "answer" ? item.question : item._id,
-          })),
+          }))
         );
       }
     } else {

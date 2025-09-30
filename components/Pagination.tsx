@@ -2,10 +2,10 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 
-import { Button } from "./ui/button";
-
 import { formUrlQuery } from "@/lib/url";
 import { cn } from "@/lib/utils";
+
+import { Button } from "./ui/button";
 
 interface Props {
   page: number | undefined | string;
@@ -34,7 +34,7 @@ const Pagination = ({ page = 1, isNext, containerClasses }: Props) => {
     <div
       className={cn(
         "flex w-full items-center justify-center gap-2 mt-5",
-        containerClasses,
+        containerClasses
       )}
     >
       {/* Previous Page Button */}

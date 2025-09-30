@@ -1,14 +1,14 @@
 import mongoose from "mongoose";
 
+import { Interaction, User } from "@/database";
+import { IInteractionDoc } from "@/database/interaction.model";
+
 import action from "../handlers/action";
 import handleError from "../handlers/error";
 import { CreateInteractionSchema } from "../validations";
 
-import { Interaction, User } from "@/database";
-import { IInteractionDoc } from "@/database/interaction.model";
-
 export async function createInteraction(
-  params: CreateInteractionParams,
+  params: CreateInteractionParams
 ): Promise<ActionResponse<IInteractionDoc>> {
   const validationResult = await action({
     params,
@@ -24,7 +24,7 @@ export async function createInteraction(
     action: actionType,
     actionId,
     actionTarget,
-    authorId,
+    authorId, // person who owns the content (question/answer)
   } = validationResult.params!;
   const userId = validationResult.session?.user?.id;
 
@@ -41,9 +41,10 @@ export async function createInteraction(
           actionType: actionTarget,
         },
       ],
-      { session },
+      { session }
     );
 
+    // Update reputation for both the performer and the content author
     await updateReputation({
       interaction,
       session,
@@ -90,7 +91,7 @@ async function updateReputation(params: UpdateReputationParams) {
     await User.findByIdAndUpdate(
       performerId,
       { $inc: { reputation: authorPoints } },
-      { session },
+      { session }
     );
 
     return;
@@ -111,6 +112,6 @@ async function updateReputation(params: UpdateReputationParams) {
         },
       },
     ],
-    { session },
+    { session }
   );
 }

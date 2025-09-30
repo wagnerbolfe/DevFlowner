@@ -23,10 +23,11 @@ const LocalSearch = ({
   otherClasses,
   iconPosition = "left",
 }: Props) => {
-  const router = useRouter();
   const pathname = usePathname();
+  const router = useRouter();
   const searchParams = useSearchParams();
   const query = searchParams.get("query") || "";
+
   const [searchQuery, setSearchQuery] = useState(query);
 
   useEffect(() => {
@@ -50,15 +51,13 @@ const LocalSearch = ({
         }
       }
     }, 300);
-    return () => {
-      clearTimeout(delayDebounceFn);
-    };
-  }, [searchQuery, router, searchParams, route, pathname]);
+
+    return () => clearTimeout(delayDebounceFn);
+  }, [searchQuery, router, route, searchParams, pathname]);
 
   return (
     <div
-      className={`background-light800_darkgradient flex min-h-[56px] grow items-center
-      gap-4 rounded-[10px] px-4 ${otherClasses}`}
+      className={`background-light800_darkgradient flex min-h-[56px] grow items-center gap-4 rounded-[10px] px-4 ${otherClasses}`}
     >
       {iconPosition === "left" && (
         <Image
@@ -75,8 +74,7 @@ const LocalSearch = ({
         placeholder={placeholder}
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
-        className="paragraph-regular no-focus placeholder text-dark400_light700 border-none shadow-none
-        outline-none"
+        className="paragraph-regular no-focus placeholder text-dark400_light700 border-none shadow-none outline-none"
       />
 
       {iconPosition === "right" && (

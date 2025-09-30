@@ -204,7 +204,7 @@ export async function getUserAnswers(params: GetUserAnswersParams): Promise<
 }
 
 export async function getUserTopTags(
-  params: GetUserTagsParams,
+  params: GetUserTagsParams
 ): Promise<
   ActionResponse<{ tags: { _id: string; name: string; count: number }[] }>
 > {
@@ -320,7 +320,7 @@ export async function getUserStats(params: GetUserParams): Promise<
 }
 
 export async function updateUser(
-  params: UpdateUserParams,
+  params: UpdateUserParams
 ): Promise<ActionResponse<{ user: User }>> {
   const validationResult = await action({
     params,

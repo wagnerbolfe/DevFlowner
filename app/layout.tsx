@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import "./globals.css";
 import { SessionProvider } from "next-auth/react";
 import { ReactNode } from "react";
 
+import "./globals.css";
 import { auth } from "@/auth";
 import { Toaster } from "@/components/ui/toaster";
 import ThemeProvider from "@/context/Theme";
@@ -17,11 +17,11 @@ const inter = localFont({
 const spaceGrotesk = localFont({
   src: "./fonts/SpaceGroteskVF.ttf",
   variable: "--font-space-grotesk",
-  weight: "100 200 300 400 500 700 800 900",
+  weight: "300 400 500 700",
 });
 
 export const metadata: Metadata = {
-  title: "DevFlowner",
+  title: "DevFlow",
   description:
     "A community-driven platform for asking and answering programming questions. Get help, share knowledge, and collaborate with developers from around the world. Explore topics in web development, mobile app development, algorithms, data structures, and more.",
   icons: {
@@ -40,7 +40,6 @@ const RootLayout = async ({ children }: { children: ReactNode }) => {
           type="text/css"
           href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
         />
-        <title></title>
       </head>
       <SessionProvider session={session}>
         <body
@@ -48,8 +47,8 @@ const RootLayout = async ({ children }: { children: ReactNode }) => {
         >
           <ThemeProvider
             attribute="class"
-            defaultTheme="dark"
-            enableSystem={true}
+            defaultTheme="system"
+            enableSystem
             disableTransitionOnChange
           >
             {children}

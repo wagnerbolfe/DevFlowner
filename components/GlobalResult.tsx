@@ -6,10 +6,9 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import GlobalFilter from "./filters/GlobalFilter";
-
 import { globalSearch } from "@/lib/actions/general.action";
 
+import GlobalFilter from "./filters/GlobalFilter";
 
 const GlobalResult = () => {
   const searchParams = useSearchParams();
@@ -65,7 +64,7 @@ const GlobalResult = () => {
   return (
     <div className="absolute top-full z-10 mt-3 w-full rounded-xl bg-light-800 py-5 shadow-sm dark:bg-dark-400">
       <GlobalFilter />
-      <div className="my-5 h-px bg-light-700/50 dark:bg-dark-500/50" />
+      <div className="my-5 h-[1px] bg-light-700/50 dark:bg-dark-500/50" />
 
       <div className="space-y-5">
         <p className="text-dark400_light900 paragraph-semibold px-5">
@@ -74,7 +73,7 @@ const GlobalResult = () => {
 
         {isLoading ? (
           <div className="flex-center flex-col px-5">
-            <ReloadIcon className="my-2 size-10 animate-spin text-primary-500" />
+            <ReloadIcon className="my-2 h-10 w-10 animate-spin text-primary-500" />
             <p className="text-dark200_light800 body-regular">
               Browsing the whole database..
             </p>

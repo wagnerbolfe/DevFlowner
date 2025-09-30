@@ -1,5 +1,3 @@
-import React from "react";
-
 import UserCard from "@/components/cards/UserCard";
 import DataRenderer from "@/components/DataRenderer";
 import CommonFilter from "@/components/filters/CommonFilter";
@@ -34,6 +32,7 @@ const Community = async ({ searchParams }: RouteParams) => {
           placeholder="There are some great devs here!"
           otherClasses="flex-1"
         />
+
         <CommonFilter
           filters={UserFilters}
           otherClasses="min-h-[56px] sm:min-w-[170px]"
@@ -53,6 +52,7 @@ const Community = async ({ searchParams }: RouteParams) => {
           </div>
         )}
       />
+
       <Pagination page={page} isNext={isNext || false} />
     </div>
   );

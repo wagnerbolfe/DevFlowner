@@ -31,6 +31,7 @@ const handleError = (error: unknown, responseType: ResponseType = "server") => {
       { err: error },
       `${responseType.toUpperCase()} Error: ${error.message}`
     );
+
     return formatResponse(
       responseType,
       error.statusCode,
@@ -45,8 +46,8 @@ const handleError = (error: unknown, responseType: ResponseType = "server") => {
     );
 
     logger.error(
-      { err: validationError },
-      `${responseType.toUpperCase()} Validation Error: ${validationError.message}`
+      { err: error },
+      `Validation Error: ${validationError.message}`
     );
 
     return formatResponse(
@@ -59,12 +60,11 @@ const handleError = (error: unknown, responseType: ResponseType = "server") => {
 
   if (error instanceof Error) {
     logger.error(error.message);
+
     return formatResponse(responseType, 500, error.message);
   }
-  logger.error(
-    { err: error },
-    `${responseType.toUpperCase()} Unknown Error: An unexpected error occurred`
-  );
+
+  logger.error({ err: error }, "An unexpected error occurred");
   return formatResponse(responseType, 500, "An unexpected error occurred");
 };
 

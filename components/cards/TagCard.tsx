@@ -3,7 +3,7 @@ import Link from "next/link";
 import React from "react";
 
 import ROUTES from "@/constants/routes";
-import { getDeviconClassName, cn, getTechDescription } from "@/lib/utils";
+import { cn, getDeviconClassName, getTechDescription } from "@/lib/utils";
 
 import { Badge } from "../ui/badge";
 
@@ -89,8 +89,9 @@ const TagCard = ({
 
         <p className="small-medium text-dark400_light500 mt-3.5">
           <span className="body-semibold primary-text-gradient mr-2.5">
-            {questions}+ Questions
+            {questions}+
           </span>
+          Questions
         </p>
       </article>
     </Link>

@@ -38,7 +38,7 @@ const NavLinks = ({
               isActive
                 ? "primary-gradient rounded-lg text-light-900"
                 : "text-dark300_light900",
-              "flex items-center justify-start gap-4 bg-transparent p-4",
+              "flex items-center justify-start gap-4 bg-transparent p-4"
             )}
           >
             <Image
@@ -51,7 +51,7 @@ const NavLinks = ({
             <p
               className={cn(
                 isActive ? "base-bold" : "base-medium",
-                !isMobileNav && "max-lg:hidden",
+                !isMobileNav && "max-lg:hidden"
               )}
             >
               {item.label}

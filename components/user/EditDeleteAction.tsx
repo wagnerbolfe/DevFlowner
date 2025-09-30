@@ -1,8 +1,5 @@
 "use client";
 
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-
 import {
   AlertDialog,
   AlertDialogAction,
@@ -17,6 +14,8 @@ import {
 import { toast } from "@/hooks/use-toast";
 import { deleteAnswer } from "@/lib/actions/answer.action";
 import { deleteQuestion } from "@/lib/actions/question.action";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 interface Props {
   type: string;
@@ -32,6 +31,7 @@ const EditDeleteAction = ({ type, itemId }: Props) => {
 
   const handleDelete = async () => {
     if (type === "Question") {
+      // Call API to delete question
       await deleteQuestion({ questionId: itemId });
 
       toast({
@@ -39,6 +39,7 @@ const EditDeleteAction = ({ type, itemId }: Props) => {
         description: "Your question has been deleted successfully.",
       });
     } else if (type === "Answer") {
+      // Call API to delete answer
       await deleteAnswer({ answerId: itemId });
 
       toast({
@@ -50,7 +51,7 @@ const EditDeleteAction = ({ type, itemId }: Props) => {
 
   return (
     <div
-      className={`flex items-center justify-end gap-3 max-sm:w-full ${type === "Answer" && "justify-center gap-0"}`}
+      className={`flex items-center justify-end gap-3 max-sm:w-full ${type === "Answer" && "gap-0 justify-center"}`}
     >
       {type === "Question" && (
         <Image

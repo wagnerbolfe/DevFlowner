@@ -1,19 +1,14 @@
-"use server";
-
 import { FilterQuery } from "mongoose";
-
-import { Question, Tag } from "@/database";
-import dbConnect from "@/lib/mongoose";
-
 import action from "../handlers/action";
 import handleError from "../handlers/error";
 import {
   GetTagQuestionsSchema,
   PaginatedSearchParamsSchema,
 } from "../validations";
+import { Question, Tag } from "@/database";
 
 export const getTags = async (
-  params: PaginatedSearchParams,
+  params: PaginatedSearchParams
 ): Promise<ActionResponse<{ tags: Tag[]; isNext: boolean }>> => {
   const validationResult = await action({
     params,
@@ -78,7 +73,7 @@ export const getTags = async (
 };
 
 export const getTagQuestions = async (
-  params: GetTagQuestionsParams,
+  params: GetTagQuestionsParams
 ): Promise<
   ActionResponse<{ tag: Tag; questions: Question[]; isNext: boolean }>
 > => {
@@ -128,21 +123,6 @@ export const getTagQuestions = async (
         questions: JSON.parse(JSON.stringify(questions)),
         isNext,
       },
-    };
-  } catch (error) {
-    return handleError(error) as ErrorResponse;
-  }
-};
-
-export const getTopTags = async (): Promise<ActionResponse<Tag[]>> => {
-  try {
-    await dbConnect();
-
-    const tags = await Tag.find().sort({ questions: -1 }).limit(5);
-
-    return {
-      success: true,
-      data: JSON.parse(JSON.stringify(tags)),
     };
   } catch (error) {
     return handleError(error) as ErrorResponse;

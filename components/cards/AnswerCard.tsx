@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
 
-import EditDeleteAction from "@/components/user/EditDeleteAction";
 import ROUTES from "@/constants/routes";
 import { hasVoted } from "@/lib/actions/vote.action";
 import { cn, getTimeStamp } from "@/lib/utils";
@@ -9,6 +8,7 @@ import { cn, getTimeStamp } from "@/lib/utils";
 import { Preview } from "../editor/Preview";
 import UserAvatar from "../UserAvatar";
 import Votes from "../votes/Votes";
+import EditDeleteAction from "../user/EditDeleteAction";
 
 interface Props extends Answer {
   containerClasses?: string;

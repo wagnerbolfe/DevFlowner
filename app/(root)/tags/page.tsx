@@ -31,6 +31,7 @@ const Tags = async ({ searchParams }: RouteParams) => {
           placeholder="Search tags..."
           otherClasses="flex-1"
         />
+
         <CommonFilter
           filters={TagFilters}
           otherClasses="min-h-[56px] sm:min-w-[170px]"
@@ -50,6 +51,7 @@ const Tags = async ({ searchParams }: RouteParams) => {
           </div>
         )}
       />
+
       <Pagination page={page} isNext={isNext || false} />
     </>
   );

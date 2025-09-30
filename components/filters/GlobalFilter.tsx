@@ -23,7 +23,7 @@ const GlobalFilter = () => {
       newUrl = formUrlQuery({
         params: searchParams.toString(),
         key: "type",
-        value: "",
+        value: null,
       });
 
       router.push(newUrl, { scroll: false });

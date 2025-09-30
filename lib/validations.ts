@@ -63,7 +63,7 @@ export const AskQuestionSchema = z.object({
       z
         .string()
         .min(1, { message: "Tag must have at least 1 character." })
-        .max(15, { message: "Tag must not exceed 15 characters." }),
+        .max(15, { message: "Tag must not exceed 15 characters." })
     )
     .min(1, { message: "Add at least one tag." })
     .max(3, { message: "Maximum of 3 tags." }),
@@ -232,11 +232,6 @@ export const CreateInteractionSchema = z.object({
   authorId: z.string().min(1),
 });
 
-export const GlobalSearchSchema = z.object({
-  query: z.string(),
-  type: z.string().nullable().optional(),
-});
-
 export const ProfileSchema = z.object({
   name: z
     .string()
@@ -269,4 +264,9 @@ export const UpdateUserSchema = z.object({
   bio: z.string().min(3, {
     message: "Bio must be at least 3 characters.",
   }),
+});
+
+export const GlobalSearchSchema = z.object({
+  query: z.string(),
+  type: z.string().nullable().optional(),
 });

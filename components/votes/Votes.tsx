@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useSession } from "next-auth/react";
-import { useState, use } from "react";
+import { use, useState } from "react";
 
 import { toast } from "@/hooks/use-toast";
 import { createVote } from "@/lib/actions/vote.action";
@@ -55,6 +55,7 @@ const Votes = ({
           variant: "destructive",
         });
       }
+
       const successMessage =
         voteType === "upvote"
           ? `Upvote ${!hasUpvoted ? "added" : "removed"} successfully`

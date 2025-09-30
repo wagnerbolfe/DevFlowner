@@ -1,5 +1,3 @@
-import React from "react";
-
 import QuestionCard from "@/components/cards/QuestionCard";
 import DataRenderer from "@/components/DataRenderer";
 import Pagination from "@/components/Pagination";
@@ -49,6 +47,7 @@ const Page = async ({ params, searchParams }: RouteParams) => {
           </div>
         )}
       />
+
       <Pagination page={page} isNext={isNext || false} />
     </>
   );

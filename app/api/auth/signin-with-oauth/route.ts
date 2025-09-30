@@ -40,7 +40,7 @@ export async function POST(request: Request) {
     if (!existingUser) {
       [existingUser] = await User.create(
         [{ name, username: slugifiedUsername, email, image }],
-        { session },
+        { session }
       );
     } else {
       const updatedData: { name?: string; image?: string } = {};
@@ -51,7 +51,7 @@ export async function POST(request: Request) {
       if (Object.keys(updatedData).length > 0) {
         await User.updateOne(
           { _id: existingUser._id },
-          { $set: updatedData },
+          { $set: updatedData }
         ).session(session);
       }
     }
@@ -73,7 +73,7 @@ export async function POST(request: Request) {
             providerAccountId,
           },
         ],
-        { session },
+        { session }
       );
     }
 

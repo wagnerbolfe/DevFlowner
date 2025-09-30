@@ -52,8 +52,9 @@ const QuestionForm = ({ question, isEdit = false }: Params) => {
 
   const handleInputKeyDown = (
     e: React.KeyboardEvent<HTMLInputElement>,
-    field: { value: string[] },
+    field: { value: string[] }
   ) => {
+    console.log(field, e);
     if (e.key === "Enter") {
       e.preventDefault();
       const tagInput = e.currentTarget.value.trim();
@@ -65,7 +66,7 @@ const QuestionForm = ({ question, isEdit = false }: Params) => {
       } else if (tagInput.length > 15) {
         form.setError("tags", {
           type: "manual",
-          message: "Tag must be less than 15 characters",
+          message: "Tag should be less than 15 characters",
         });
       } else if (field.value.includes(tagInput)) {
         form.setError("tags", {
@@ -76,8 +77,21 @@ const QuestionForm = ({ question, isEdit = false }: Params) => {
     }
   };
 
+  const handleTagRemove = (tag: string, field: { value: string[] }) => {
+    const newTags = field.value.filter((t) => t !== tag);
+
+    form.setValue("tags", newTags);
+
+    if (newTags.length === 0) {
+      form.setError("tags", {
+        type: "manual",
+        message: "Tags are required",
+      });
+    }
+  };
+
   const handleCreateQuestion = async (
-    data: z.infer<typeof AskQuestionSchema>,
+    data: z.infer<typeof AskQuestionSchema>
   ) => {
     startTransition(async () => {
       if (isEdit && question) {
@@ -92,8 +106,7 @@ const QuestionForm = ({ question, isEdit = false }: Params) => {
             description: "Question updated successfully",
           });
 
-          if (result.data)
-            router.push(ROUTES.QUESTION(result.data._id as string));
+          if (result.data) router.push(ROUTES.QUESTION(result.data._id));
         } else {
           toast({
             title: `Error ${result.status}`,
@@ -122,19 +135,6 @@ const QuestionForm = ({ question, isEdit = false }: Params) => {
         });
       }
     });
-  };
-
-  const handleTagRemove = (tag: string, field: { value: string[] }) => {
-    const newTags = field.value.filter((t) => t !== tag);
-
-    form.setValue("tags", newTags);
-
-    if (newTags.length === 0) {
-      form.setError("tags", {
-        type: "manual",
-        message: "Tags are required",
-      });
-    }
   };
 
   return (
@@ -176,8 +176,8 @@ const QuestionForm = ({ question, isEdit = false }: Params) => {
               </FormLabel>
               <FormControl>
                 <Editor
-                  ref={editorRef}
                   value={field.value}
+                  editorRef={editorRef}
                   fieldChange={field.onChange}
                 />
               </FormControl>

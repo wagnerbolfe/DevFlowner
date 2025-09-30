@@ -35,6 +35,7 @@ const Collections = async ({ searchParams }: SearchParams) => {
           placeholder="Search questions..."
           otherClasses="flex-1"
         />
+
         <CommonFilter
           filters={CollectionFilters}
           otherClasses="min-h-[56px] sm:min-w-[170px]"
@@ -54,6 +55,7 @@ const Collections = async ({ searchParams }: SearchParams) => {
           </div>
         )}
       />
+
       <Pagination page={page} isNext={isNext || false} />
     </>
   );

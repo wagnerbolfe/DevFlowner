@@ -4,9 +4,8 @@ import mongoose, { ClientSession } from "mongoose";
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 
-import ROUTES from "@/constants/routes";
-import { Answer, Question, Vote } from "@/database";
-import { createInteraction } from "@/lib/actions/interaction.action";
+import { Answer, Question } from "@/database";
+import Vote from "@/database/vote.model";
 
 import action from "../handlers/action";
 import handleError from "../handlers/error";
@@ -15,10 +14,11 @@ import {
   HasVotedSchema,
   UpdateVoteCountSchema,
 } from "../validations";
+import { createInteraction } from "./interaction.action";
 
-export async function updateVoteCount(
+async function updateVoteCount(
   params: UpdateVoteCountParams,
-  session?: ClientSession,
+  session?: ClientSession
 ): Promise<ActionResponse> {
   const validationResult = await action({
     params,
@@ -38,13 +38,10 @@ export async function updateVoteCount(
     const result = await Model.findByIdAndUpdate(
       targetId,
       { $inc: { [voteField]: change } },
-      { new: true, session },
+      { new: true, session }
     );
 
-    if (!result)
-      return handleError(
-        new Error("Failed to update vote count"),
-      ) as ErrorResponse;
+    if (!result) throw new Error("Failed to update vote count");
 
     return { success: true };
   } catch (error) {
@@ -53,7 +50,7 @@ export async function updateVoteCount(
 }
 
 export async function createVote(
-  params: CreateVoteParams,
+  params: CreateVoteParams
 ): Promise<ActionResponse> {
   const validationResult = await action({
     params,
@@ -89,27 +86,45 @@ export async function createVote(
 
     if (existingVote) {
       if (existingVote.voteType === voteType) {
+        // If user is voting again with the same vote type, remove the vote
         await Vote.deleteOne({ _id: existingVote._id }).session(session);
         await updateVoteCount(
-          { targetId, targetType, voteType, change: -1 },
-          session,
+          {
+            targetId,
+            targetType,
+            voteType,
+            change: -1,
+          },
+          session
         );
       } else {
+        // If user is changing their vote, update voteType and adjust counts
         await Vote.findByIdAndUpdate(
           existingVote._id,
           { voteType },
-          { new: true, session },
+          { new: true, session }
         );
         await updateVoteCount(
-          { targetId, targetType, voteType: existingVote.voteType, change: -1 },
-          session,
+          {
+            targetId,
+            targetType,
+            voteType: existingVote.voteType,
+            change: -1,
+          },
+          session
         );
         await updateVoteCount(
-          { targetId, targetType, voteType, change: 1 },
-          session,
+          {
+            targetId,
+            targetType,
+            voteType,
+            change: 1,
+          },
+          session
         );
       }
     } else {
+      // First-time vote creation
       await Vote.create(
         [
           {
@@ -119,16 +134,20 @@ export async function createVote(
             voteType,
           },
         ],
-        {
-          session,
-        },
+        { session }
       );
       await updateVoteCount(
-        { targetId, targetType, voteType, change: 1 },
-        session,
+        {
+          targetId,
+          targetType,
+          voteType,
+          change: 1,
+        },
+        session
       );
     }
 
+    // log the interaction
     after(async () => {
       await createInteraction({
         action: voteType,
@@ -139,20 +158,20 @@ export async function createVote(
     });
 
     await session.commitTransaction();
-    await session.endSession();
+    session.endSession();
 
-    revalidatePath(ROUTES.QUESTION(targetId));
+    revalidatePath(`/questions/${targetId}`);
 
     return { success: true };
   } catch (error) {
     await session.abortTransaction();
-    await session.endSession();
+    session.endSession();
     return handleError(error) as ErrorResponse;
   }
 }
 
 export async function hasVoted(
-  params: HasVotedParams,
+  params: HasVotedParams
 ): Promise<ActionResponse<HasVotedResponse>> {
   const validationResult = await action({
     params,
@@ -174,12 +193,14 @@ export async function hasVoted(
       actionType: targetType,
     });
 
-    if (!vote) {
+    if (!vote)
       return {
         success: false,
-        data: { hasUpvoted: false, hasDownvoted: false },
+        data: {
+          hasUpvoted: false,
+          hasDownvoted: false,
+        },
       };
-    }
 
     return {
       success: true,

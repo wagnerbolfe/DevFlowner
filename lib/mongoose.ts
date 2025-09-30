@@ -1,13 +1,12 @@
-/* eslint-disable no-var */
 import mongoose, { Mongoose } from "mongoose";
 
 import logger from "./logger";
-import "@/database"
+import "@/database";
 
 const MONGODB_URI = process.env.MONGODB_URI as string;
 
 if (!MONGODB_URI) {
-  throw new Error("Please define the MONGODB_URI environment variable");
+  throw new Error("MONGODB_URI is not defined");
 }
 
 interface MongooseCache {
@@ -16,6 +15,7 @@ interface MongooseCache {
 }
 
 declare global {
+  // eslint-disable-next-line no-var
   var mongoose: MongooseCache;
 }
 
@@ -27,7 +27,7 @@ if (!cached) {
 
 const dbConnect = async (): Promise<Mongoose> => {
   if (cached.conn) {
-    logger.info("MongoDB already connected");
+    logger.info("Using existing mongoose connection");
     return cached.conn;
   }
 
@@ -37,15 +37,17 @@ const dbConnect = async (): Promise<Mongoose> => {
         dbName: "devflowner",
       })
       .then((result) => {
-        logger.info("MongoDB connected");
+        logger.info("Connected to MongoDB");
         return result;
       })
       .catch((error) => {
-        logger.error("MongoDB connection error", error);
+        logger.error("Error connecting to MongoDB", error);
         throw error;
       });
   }
+
   cached.conn = await cached.promise;
+
   return cached.conn;
 };
 
