@@ -17,8 +17,6 @@ export async function POST(req: Request) {
     }
 
     const { text } = await generateText({
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-expect-error
       model: groq("llama-3.1-8b-instant"),
       prompt: `Generate a markdown-formatted response to the following question: "${question}".  
       
